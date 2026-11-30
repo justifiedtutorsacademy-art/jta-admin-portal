@@ -81,7 +81,7 @@
  
     <section id="dashboard" class="hidden"><div class="admin-shell"><div class="drawer-shade" id="adminDrawerShade"></div><aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-heading"><strong>JTA ADMIN MENU</strong><button id="adminMenuClose" type="button">×</button></div><nav class="admin-nav">
 <button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
-<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
+<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
       <div id="adminHome" class="admin-view active">
       <div class="intro"><div><p class="eyebrow">JTA management</p><h2>Dashboard overview</h2><p>Manage applications and your student-support team from one place.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">Administrator connected</span></div></div>
       <div class="stats" aria-label="Dashboard summary">
@@ -171,15 +171,7 @@
               <div class="field"><label for="tgmSubject">Subject (subject groups only)</label><input id="tgmSubject" placeholder="e.g. Mathematics"></div>
               <div class="field"><label for="tgmSortOrder">Display order</label><input id="tgmSortOrder" type="number" value="100"></div>
             </div>
-            <label>Allowed subscription plans (leave all unchecked to allow every active plan)</label>
-            <div class="plans" id="tgmPlans">
-              <label><input type="checkbox" value="Standard">Standard</label>
-              <label><input type="checkbox" value="Premium">Premium</label>
-              <label><input type="checkbox" value="Premium Pro">Premium Pro</label>
-              <label><input type="checkbox" value="Ultimate">Ultimate</label>
-              <label><input type="checkbox" value="Ultimate Pro Max">Ultimate Pro Max</label>
-              <label><input type="checkbox" value="Diamond Pro Max">Diamond Pro Max</label>
-            </div>
+            <div class="note" style="margin:12px 0">All active students in the selected department receive access to every relevant class group. Their paid subscription expiry date controls how long access lasts; plan checkboxes are not used.</div>
             <button class="btn btn-primary" id="tgmAddGroup" type="button">Save Telegram group</button>
             <div id="tgmGroupStatus" class="status hidden" role="status" aria-live="polite"></div>
           </section>
@@ -204,6 +196,42 @@
           </section>
         </section>
       </div>
+
+
+      <div class="admin-view" id="view-bulk-links">
+        <section class="card">
+          <div class="card-head">
+            <div><h2>Bulk Student Portal Links</h2><p class="subtext">Publish multiple WhatsApp community links at once. Saved links appear in students' Community & Class Groups page, filtered by department.</p></div>
+            <span class="pill">Bulk publishing</span>
+          </div>
+          <div class="status" style="display:block">
+            <strong>Important:</strong> Use this page for WhatsApp community links. Do not paste Telegram class-group invitation links here. Telegram class groups must be registered under Telegram Bot Access so each student receives a personal, time-limited invitation and expiry enforcement remains active.
+          </div>
+          <p class="note">Paste one link per line using this format: <strong>scope | department | subject | title | WhatsApp invite URL | display order</strong></p>
+          <p class="note">For a general link, use <code>general|||JTA General WhatsApp|https://chat.whatsapp.com/INVITECODE|10</code></p>
+          <p class="note">For a department link, use <code>department|Science||Science WhatsApp Class|https://chat.whatsapp.com/INVITECODE|20</code></p>
+          <p class="note">For a subject link, use <code>subject|Arts|Government|Arts Government Group|https://chat.whatsapp.com/INVITECODE|30</code></p>
+          <label for="bulkCommunityLinks">Bulk links</label>
+          <textarea id="bulkCommunityLinks" rows="9" style="width:100%;min-height:190px;padding:13px;border:1px solid var(--border);border-radius:12px;font:13px/1.6 ui-monospace,monospace" placeholder="department|Science||Science WhatsApp Class|https://chat.whatsapp.com/yourInviteCode|20&#10;department|Arts||Arts WhatsApp Class|https://chat.whatsapp.com/yourInviteCode|21&#10;department|Commercial||Commercial WhatsApp Class|https://chat.whatsapp.com/yourInviteCode|22"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-primary" id="publishBulkLinks" type="button">Publish all links</button>
+            <button class="btn btn-soft" id="clearBulkLinks" type="button">Clear</button>
+            <button class="btn btn-soft" id="refreshBulkLinks" type="button">Refresh published links</button>
+          </div>
+          <div id="bulkLinksStatus" class="status hidden" role="status" aria-live="polite"></div>
+          <div class="card-head" style="margin-top:25px"><div><h2>Published student links</h2><p class="subtext">These are currently visible to eligible students.</p></div></div>
+          <div id="bulkLinksList" class="list"><div class="empty">Select this page and refresh to load published links.</div></div>
+        </section>
+      </div>
+
+      <div class="admin-view" id="view-paid-class-link"><section class="card" id="paidClassRedirectSettings">
+        <div class="card-head"><div><h2>Open Mock post-submission redirect</h2><p class="subtext">Set the website candidates should visit after they successfully submit an Open Mock examination. You can change or disable this destination anytime without editing the Open Mock HTML.</p></div><span class="pill">Live setting</span></div>
+        <form id="paidClassRedirectForm">
+          <div class="field"><label for="paidClassRedirectUrl">Destination website URL</label><input id="paidClassRedirectUrl" type="url" inputmode="url" maxlength="1000" placeholder="https://your-paid-class-website.com" autocomplete="url"><p class="note">Use the full HTTPS address, including the page path if needed. Leave blank and save to turn off automatic redirection.</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="savePaidClassRedirect" type="submit">Save redirect URL</button><button class="btn btn-soft" id="reloadPaidClassRedirect" type="button">Reload saved URL</button></div>
+        </form>
+        <div id="paidClassRedirectMessage" class="status" role="status" aria-live="polite">Connect to load the saved redirect setting.</div>
+      </section></div>
 
       <div class="admin-view" id="view-session"><section class="card admin-session">
         <div><h2>Administrator session</h2><p>Your secret stays in this page's temporary memory and is not saved to local storage.</p></div>
@@ -237,8 +265,101 @@
   let assignmentBusy = false;
   const $ = id => document.getElementById(id);
 
+
+  function parseBulkCommunityLine(line, lineNumber) {
+    const parts = line.split("|").map(x => x.trim());
+    if (parts.length !== 6) throw new Error("Line " + lineNumber + ": expected 6 fields separated by |.");
+    const [scope, department, subject, title, inviteUrl, sortOrderRaw] = parts;
+    const normalizedScope = scope.toLowerCase();
+    if (!["general","department","subject"].includes(normalizedScope)) throw new Error("Line " + lineNumber + ": scope must be general, department or subject.");
+    if (normalizedScope !== "general" && !["Science","Arts","Commercial"].includes(department)) throw new Error("Line " + lineNumber + ": department must be Science, Arts or Commercial.");
+    if (normalizedScope === "subject" && !subject) throw new Error("Line " + lineNumber + ": subject is required for subject links.");
+    if (!title) throw new Error("Line " + lineNumber + ": title is required.");
+    let parsed;
+    try { parsed = new URL(inviteUrl); } catch (_) { throw new Error("Line " + lineNumber + ": enter a valid WhatsApp invite URL."); }
+    if (parsed.protocol !== "https:" || !["chat.whatsapp.com","whatsapp.com"].includes(parsed.hostname.toLowerCase())) throw new Error("Line " + lineNumber + ": use a WhatsApp HTTPS invite URL.");
+    const sortOrder = sortOrderRaw ? Number(sortOrderRaw) : 100;
+    if (!Number.isFinite(sortOrder)) throw new Error("Line " + lineNumber + ": display order must be a number.");
+    return { platform:"whatsapp", scope:normalizedScope, department:normalizedScope==="general"?"":department, subject:normalizedScope==="subject"?subject:"", title, inviteUrl, sortOrder };
+  }
+  async function loadBulkCommunityLinks() {
+    const data = await apiRequest("/api/admin/community-groups");
+    const list = $("bulkLinksList"); list.replaceChildren();
+    const rows = (data.groups || []).filter(g => g.platform === "whatsapp");
+    if (!rows.length) {
+      const empty=document.createElement("div"); empty.className="empty"; empty.textContent="No WhatsApp links have been published yet."; list.append(empty); return;
+    }
+    rows.forEach(g => {
+      const card=document.createElement("article"); card.className="item";
+      addText(card,"h3",g.title);
+      addText(card,"p",(g.scope==="general"?"General":g.department+(g.scope==="subject"?" · "+g.subject:""))+" · "+(g.is_active?"Published":"Inactive"));
+      const url=document.createElement("p"); url.textContent=g.invite_url; card.append(url);
+      const remove=document.createElement("button"); remove.type="button"; remove.className="btn btn-danger"; remove.textContent="Remove link";
+      remove.addEventListener("click",async()=>{
+        if(!confirm("Remove this published link from the student portal?")) return;
+        remove.disabled=true;
+        try { await apiRequest("/api/admin/community-groups/"+encodeURIComponent(g.id),{method:"DELETE"}); await loadBulkCommunityLinks(); tgmShow("bulkLinksStatus","Link removed from the student portal.","success"); }
+        catch(e){tgmShow("bulkLinksStatus",e.message,"error");remove.disabled=false;}
+      });
+      card.append(remove); list.append(card);
+    });
+  }
+  $("publishBulkLinks").addEventListener("click",async()=>{
+    const button=$("publishBulkLinks"); const raw=$("bulkCommunityLinks").value;
+    const lines=raw.split(/\r?\n/).map((x,i)=>({line:x.trim(),number:i+1})).filter(x=>x.line && !x.line.startsWith("#"));
+    if(!lines.length){tgmShow("bulkLinksStatus","Paste at least one link first.","error");return;}
+    button.disabled=true; let success=0; const failures=[];
+    try {
+      for (const entry of lines) {
+        try {
+          const payload=parseBulkCommunityLine(entry.line,entry.number);
+          await apiRequest("/api/admin/community-groups",{method:"POST",body:JSON.stringify(payload)});
+          success++;
+        } catch(e) { failures.push(e.message); }
+      }
+      const message=success+" of "+lines.length+" link(s) published."+(failures.length?"\nNot published:\n"+failures.join("\n"):"");
+      tgmShow("bulkLinksStatus",message,failures.length?"error":"success");
+      if(success) await loadBulkCommunityLinks();
+    } catch(e) { tgmShow("bulkLinksStatus",e.message,"error"); }
+    finally { button.disabled=false; }
+  });
+  $("clearBulkLinks").addEventListener("click",()=>{$("bulkCommunityLinks").value="";$("bulkLinksStatus").classList.add("hidden");});
+  $("refreshBulkLinks").addEventListener("click",()=>loadBulkCommunityLinks().catch(e=>tgmShow("bulkLinksStatus",e.message,"error")));
+  document.querySelectorAll('.admin-nav [data-admin-view="bulk-links"]').forEach(button=>button.addEventListener("click",()=>loadBulkCommunityLinks().catch(e=>tgmShow("bulkLinksStatus",e.message,"error"))));
+
+  async function loadPaidClassRedirect() {
+    const message = $("paidClassRedirectMessage");
+    if (!adminSecret) return;
+    showMessage(message, "Loading saved redirect URL…");
+    try {
+      const data = await apiRequest("/api/admin/settings/paid-class-redirect");
+      $("paidClassRedirectUrl").value = data.redirectUrl || "";
+      showMessage(message, data.redirectUrl ? "Saved destination loaded. Students will be redirected here after successful submission." : "No destination is saved yet. Add a URL and save to enable automatic redirection.");
+    } catch (error) {
+      showMessage(message, "Could not load redirect setting: " + error.message, "error");
+    }
+  }
+  $("paidClassRedirectForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const input = $("paidClassRedirectUrl");
+    const value = input.value.trim();
+    if (value) {
+      try { const parsed = new URL(value); if (parsed.protocol !== "https:") throw new Error(); }
+      catch { showMessage($("paidClassRedirectMessage"), "Enter a valid HTTPS website URL.", "error"); return; }
+    }
+    const button = $("savePaidClassRedirect"); button.disabled = true;
+    try {
+      const data = await apiRequest("/api/admin/settings/paid-class-redirect", { method: "PUT", body: JSON.stringify({ redirectUrl: value }) });
+      input.value = data.redirectUrl || "";
+      showMessage($("paidClassRedirectMessage"), data.message || "Redirect setting saved.", "success");
+    } catch (error) {
+      showMessage($("paidClassRedirectMessage"), "Could not save redirect setting: " + error.message, "error");
+    } finally { button.disabled = false; }
+  });
+  $("reloadPaidClassRedirect").addEventListener("click", loadPaidClassRedirect);
+
   function setAdminView(name){document.querySelectorAll('.admin-view').forEach(v=>v.classList.toggle('active',v.id===(name==='home'?'adminHome':'view-'+name)));document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.classList.toggle('active',b.dataset.adminView===name));$('studentApplications').classList.toggle('active',name==='applications');$('studentDirectoryCard').classList.toggle('active',name==='student-directory');$('coachManagement').classList.toggle('active',name==='coaches');$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
-  document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.addEventListener('click',()=>setAdminView(b.dataset.adminView)));
+  document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.addEventListener('click',()=>{setAdminView(b.dataset.adminView);if(b.dataset.adminView==='paid-class-link')loadPaidClassRedirect();}));
   $('adminMenuOpen').addEventListener('click',()=>{$('adminSidebar').classList.add('open');$('adminDrawerShade').classList.add('show')});$('adminMenuClose').addEventListener('click',()=>{$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show')});$('adminDrawerShade').addEventListener('click',()=>{$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show')});
 
  
@@ -697,7 +818,7 @@
   $("tgmAddGroup").addEventListener("click", async () => {
     const button=$("tgmAddGroup"); button.disabled=true;
     try {
-      const plans=[...$("tgmPlans").querySelectorAll("input:checked")].map(x=>x.value);
+      const plans=[];
       await apiRequest("/api/admin/telegram/groups",{method:"POST",body:JSON.stringify({
         title:$("tgmTitle").value.trim(),chatId:$("tgmChatId").value.trim(),scope:$("tgmScope").value,
         department:$("tgmDepartment").value,subject:$("tgmSubject").value.trim(),
@@ -705,7 +826,6 @@
       })});
       tgmShow("tgmGroupStatus","Telegram group saved successfully.","success");
       $("tgmTitle").value=""; $("tgmChatId").value=""; $("tgmSubject").value="";
-      $("tgmPlans").querySelectorAll("input").forEach(x=>x.checked=false);
       await tgmLoadGroups();
     } catch(error) { tgmShow("tgmGroupStatus","Could not save Telegram group: "+error.message,"error"); }
     finally { button.disabled=false; }
