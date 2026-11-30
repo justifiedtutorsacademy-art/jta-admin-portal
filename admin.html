@@ -81,7 +81,7 @@
  
     <section id="dashboard" class="hidden"><div class="admin-shell"><div class="drawer-shade" id="adminDrawerShade"></div><aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-heading"><strong>JTA ADMIN MENU</strong><button id="adminMenuClose" type="button">×</button></div><nav class="admin-nav">
 <button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
-<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
+<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button type="button" data-admin-view="notifications"><span class="nav-ico">🔔</span><span><strong>Notification Centre</strong><small>Publish student updates and notices</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
       <div id="adminHome" class="admin-view active">
       <div class="intro"><div><p class="eyebrow">JTA management</p><h2>Dashboard overview</h2><p>Manage applications and your student-support team from one place.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">Administrator connected</span></div></div>
       <div class="stats" aria-label="Dashboard summary">
@@ -246,7 +246,23 @@
         <div id="paidClassRedirectMessage" class="status" role="status" aria-live="polite">Connect to load the saved redirect setting.</div>
       </section></div>
 
-      <div class="admin-view" id="view-session"><section class="card admin-session">
+      <div class="admin-view" id="view-notifications">
+<section class="card">
+<div class="card-head"><div><h2>Publish a Student Notification</h2><p class="subtext">Send important updates to all students or one department.</p></div></div>
+<div class="field-grid">
+<div class="field"><label for="jtaNoticeTitle">Notification title</label><input id="jtaNoticeTitle" maxlength="140" placeholder="e.g. Chemistry class starts at 8 PM"></div>
+<div class="field"><label for="jtaNoticeCategory">Category</label><select id="jtaNoticeCategory"><option value="announcement">General announcement</option><option value="class">Class reminder</option><option value="material">New study material</option><option value="exam">Mock examination</option><option value="result">Results published</option><option value="subscription">Subscription reminder</option><option value="general">General update</option></select></div>
+<div class="field"><label for="jtaNoticeAudience">Send to</label><select id="jtaNoticeAudience"><option value="all">All departments</option><option value="department">One department</option></select></div>
+<div class="field" id="jtaNoticeDepartmentWrap"><label for="jtaNoticeDepartment">Department</label><select id="jtaNoticeDepartment"><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commercial">Commercial</option></select></div>
+<div class="field full"><label for="jtaNoticeBody">Message</label><textarea id="jtaNoticeBody" maxlength="5000" rows="5" placeholder="Write the information students need to know..."></textarea></div>
+<div class="field"><label for="jtaNoticeExpiry">Optional expiry date/time</label><input id="jtaNoticeExpiry" type="datetime-local"></div>
+</div>
+<button class="btn btn-primary" id="jtaPublishNotification" type="button">Publish Notification</button>
+<div id="jtaNotificationAdminStatus" class="status" role="status" aria-live="polite">Notifications will appear in the Student Portal Notification Centre.</div>
+</section>
+<section class="card"><div class="card-head"><div><h2>Published Notifications</h2><p class="subtext">Review or remove notices already published.</p></div><button class="btn btn-soft" id="jtaReloadNotifications" type="button">↻ Refresh</button></div><div id="jtaAdminNotificationList" class="list"></div></section>
+</div>
+<div class="admin-view" id="view-session"><section class="card admin-session">
         <div><h2>Administrator session</h2><p>Your secret stays in this page's temporary memory and is not saved to local storage.</p></div>
         <button class="btn btn-soft" id="logoutButton" type="button">Disconnect and clear secret</button>
       </section></div>
@@ -371,8 +387,38 @@
   });
   $("reloadPaidClassRedirect").addEventListener("click", loadPaidClassRedirect);
 
+  async function loadJtaAdminNotifications() {
+    const list=$("jtaAdminNotificationList"); if(!list)return;
+    list.replaceChildren();
+    try {
+      const data=await apiRequest("/api/admin/notifications");
+      const rows=data.notifications||[];
+      if(!rows.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No notifications have been published yet.";list.append(empty);return;}
+      rows.forEach(n=>{
+        const card=document.createElement("article");card.className="item";
+        const h=document.createElement("h3");h.textContent=n.title;
+        const p=document.createElement("p");p.textContent=n.body;
+        const meta=document.createElement("p");meta.textContent=(n.category||"announcement")+" · "+(n.audience==="all"?"All departments":n.department)+" · "+(n.created_at||"");
+        const del=document.createElement("button");del.type="button";del.className="btn btn-danger";del.textContent="Delete notification";
+        del.addEventListener("click",async()=>{if(!confirm("Delete this notification for students?"))return;del.disabled=true;try{await apiRequest("/api/admin/notifications/"+encodeURIComponent(n.id),{method:"DELETE"});await loadJtaAdminNotifications();}catch(e){del.disabled=false;showMessage($("jtaNotificationAdminStatus"),e.message,"error");}});
+        card.append(h,meta,p,del);list.append(card);
+      });
+    } catch(error) { showMessage($("jtaNotificationAdminStatus"),"Could not load notifications: "+error.message,"error"); }
+  }
+  $("jtaNoticeAudience").addEventListener("change",()=>{$("jtaNoticeDepartmentWrap").classList.toggle("hidden",$("jtaNoticeAudience").value!=="department");});
+  $("jtaPublishNotification").addEventListener("click",async()=>{
+    const button=$("jtaPublishNotification");
+    const payload={title:$("jtaNoticeTitle").value.trim(),body:$("jtaNoticeBody").value.trim(),category:$("jtaNoticeCategory").value,audience:$("jtaNoticeAudience").value,department:$("jtaNoticeDepartment").value,expiresAt:$("jtaNoticeExpiry").value?new Date($("jtaNoticeExpiry").value).toISOString().slice(0,19).replace("T"," "):""};
+    if(!payload.title||!payload.body){showMessage($("jtaNotificationAdminStatus"),"Enter both a title and message.","error");return;}
+    button.disabled=true;button.textContent="Publishing...";
+    try{const result=await apiRequest("/api/admin/notifications",{method:"POST",body:JSON.stringify(payload)});showMessage($("jtaNotificationAdminStatus"),result.message||"Notification published.","success");$("jtaNoticeTitle").value="";$("jtaNoticeBody").value="";$("jtaNoticeExpiry").value="";await loadJtaAdminNotifications();}
+    catch(error){showMessage($("jtaNotificationAdminStatus"),"Could not publish: "+error.message,"error");}
+    finally{button.disabled=false;button.textContent="Publish Notification";}
+  });
+  $("jtaReloadNotifications").addEventListener("click",loadJtaAdminNotifications);
+
   function setAdminView(name){document.querySelectorAll('.admin-view').forEach(v=>v.classList.toggle('active',v.id===(name==='home'?'adminHome':'view-'+name)));document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.classList.toggle('active',b.dataset.adminView===name));$('studentApplications').classList.toggle('active',name==='applications');$('studentDirectoryCard').classList.toggle('active',name==='student-directory');$('coachManagement').classList.toggle('active',name==='coaches');$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
-  document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.addEventListener('click',()=>{setAdminView(b.dataset.adminView);if(b.dataset.adminView==='paid-class-link')loadPaidClassRedirect();}));
+  document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.addEventListener('click',()=>{setAdminView(b.dataset.adminView);if(b.dataset.adminView==='paid-class-link')loadPaidClassRedirect();if(b.dataset.adminView==='notifications')loadJtaAdminNotifications();}));
   $('adminMenuOpen').addEventListener('click',()=>{$('adminSidebar').classList.add('open');$('adminDrawerShade').classList.add('show')});$('adminMenuClose').addEventListener('click',()=>{$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show')});$('adminDrawerShade').addEventListener('click',()=>{$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show')});
 
  
