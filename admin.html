@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17135B">
-  <title>JTA | Administrator Dashboard</title>
+  <title>JTA | Administrator Dashboard — Telegram + Bulk Links</title>
   <style>
     :root{--navy:#17135B;--navy2:#2a237a;--blue:#2459D3;--purple:#6D35C8;--pink:#C13BD5;--gold:#6D35C8;--bg:#F4F5FF;--white:#fff;--text:#17213D;--muted:#66708A;--border:#DCE2F2;--green:#087f5b;--red:#b42332;--shadow:0 12px 32px rgba(45,38,125,.08)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
@@ -63,7 +63,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <div class="brand"><div class="brand-mark" aria-hidden="true">JTA</div><div><h1>Justified Tutor's Academy</h1><p>Administrator workspace · Student success starts here</p></div></div>
-      <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="adminMenuOpen" type="button" aria-label="Open menu">☰</button><div class="secure-label">● Secure administrator access</div></div>
+      <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="adminMenuOpen" type="button" aria-label="Open menu">☰</button><div class="secure-label">● Admin · Telegram + Bulk Links enabled</div></div>
     </div>
   </header>
   <main class="wrap">
@@ -80,8 +80,8 @@
     </section>
  
     <section id="dashboard" class="hidden"><div class="admin-shell"><div class="drawer-shade" id="adminDrawerShade"></div><aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-heading"><strong>JTA ADMIN MENU</strong><button id="adminMenuClose" type="button">×</button></div><nav class="admin-nav">
-<button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
-<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
+<button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
+<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
       <div id="adminHome" class="admin-view active">
       <div class="intro"><div><p class="eyebrow">JTA management</p><h2>Dashboard overview</h2><p>Manage applications and your student-support team from one place.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">Administrator connected</span></div></div>
       <div class="stats" aria-label="Dashboard summary">
@@ -175,6 +175,19 @@
             <button class="btn btn-primary" id="tgmAddGroup" type="button">Save Telegram group</button>
             <div id="tgmGroupStatus" class="status hidden" role="status" aria-live="polite"></div>
           </section>
+
+          <section class="card" style="box-shadow:none;margin:0 0 18px;padding:16px">
+            <h2>Bulk register Telegram class groups</h2>
+            <p class="subtext">Register many groups at once using their numeric Telegram chat IDs. This does not publish permanent invite links: the bot creates a separate one-use invitation for each eligible student.</p>
+            <p class="note">One group per line: <strong>scope|department|subject|title|chat ID|display order</strong></p>
+            <p class="note">Examples:<br><code>department|Science||JTA Science Class|-1001111111111|20</code><br><code>subject|Science|Physics|JTA Science Physics|-1002222222222|21</code><br><code>general|||JTA General Channel|-1005942033100|10</code></p>
+            <textarea id="tgmBulkGroups" rows="7" style="width:100%;min-height:160px;padding:13px;border:1px solid var(--border);border-radius:12px;font:13px/1.6 ui-monospace,monospace" placeholder="department|Science||JTA Science Class|-1001111111111|20"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+              <button class="btn btn-primary" id="tgmPublishBulkGroups" type="button">Register all Telegram groups</button>
+              <button class="btn btn-soft" id="tgmClearBulkGroups" type="button">Clear</button>
+            </div>
+            <div id="tgmBulkGroupStatus" class="status hidden" role="status" aria-live="polite"></div>
+          </section>
           <section class="card" style="box-shadow:none;margin:0 0 18px;padding:16px">
             <div class="card-head"><div><h2>Configured Telegram groups</h2><p class="subtext">Review or remove configured channels and groups.</p></div><button class="btn btn-soft" id="tgmRefreshGroups" type="button">↻ Refresh list</button></div>
             <div id="tgmGroupsList" class="list"><div class="empty">Open Telegram Bot Access to load configured groups.</div></div>
@@ -240,7 +253,7 @@
       </div></div>
     </section>
   </main>
-  <footer>Justified Tutor's Academy · Student Management System</footer>
+  <footer>Justified Tutor's Academy · Student Management System · Build 2026-11-30-TG-BULK-V2</footer>
 <script>
 (() => {
   "use strict";
@@ -830,6 +843,41 @@
     } catch(error) { tgmShow("tgmGroupStatus","Could not save Telegram group: "+error.message,"error"); }
     finally { button.disabled=false; }
   });
+
+  function parseBulkTelegramGroupLine(line, lineNumber) {
+    const parts = line.split("|").map(x => x.trim());
+    if (parts.length !== 6) throw new Error("Line " + lineNumber + ": expected 6 fields separated by |.");
+    const [scopeRaw, department, subject, title, chatId, orderRaw] = parts;
+    const scope = scopeRaw.toLowerCase();
+    if (!["general","department","subject"].includes(scope)) throw new Error("Line " + lineNumber + ": scope must be general, department or subject.");
+    if (scope !== "general" && !["Science","Arts","Commercial"].includes(department)) throw new Error("Line " + lineNumber + ": department must be Science, Arts or Commercial.");
+    if (scope === "subject" && !subject) throw new Error("Line " + lineNumber + ": subject is required.");
+    if (!title) throw new Error("Line " + lineNumber + ": title is required.");
+    if (!/^-?\d{5,25}$/.test(chatId)) throw new Error("Line " + lineNumber + ": enter the numeric Telegram chat ID, not an invite URL.");
+    const sortOrder = orderRaw ? Number(orderRaw) : 100;
+    if (!Number.isFinite(sortOrder)) throw new Error("Line " + lineNumber + ": display order must be numeric.");
+    return {title, chatId, scope, department:scope==="general"?"":department, subject:scope==="subject"?subject:"", sortOrder, allowedPlans:[]};
+  }
+  $("tgmPublishBulkGroups").addEventListener("click", async () => {
+    const button=$("tgmPublishBulkGroups");
+    const lines=$("tgmBulkGroups").value.split(/\r?\n/).map((line,i)=>({line:line.trim(),number:i+1})).filter(x=>x.line && !x.line.startsWith("#"));
+    if (!lines.length) { tgmShow("tgmBulkGroupStatus","Paste at least one Telegram group entry first.","error"); return; }
+    if (!confirm("Register "+lines.length+" Telegram group(s)? Make sure the JTA bot is an administrator in every group.")) return;
+    button.disabled=true; let success=0; const failures=[];
+    try {
+      for (const entry of lines) {
+        try {
+          const payload=parseBulkTelegramGroupLine(entry.line,entry.number);
+          await apiRequest("/api/admin/telegram/groups",{method:"POST",body:JSON.stringify(payload)});
+          success++;
+        } catch(error) { failures.push(error.message); }
+      }
+      tgmShow("tgmBulkGroupStatus",success+" of "+lines.length+" Telegram group(s) registered."+(failures.length?"\nNot registered:\n"+failures.join("\n"):""),failures.length?"error":"success");
+      if (success) await tgmLoadGroups();
+    } catch(error) { tgmShow("tgmBulkGroupStatus",error.message,"error"); }
+    finally { button.disabled=false; }
+  });
+  $("tgmClearBulkGroups").addEventListener("click",()=>{$("tgmBulkGroups").value="";$("tgmBulkGroupStatus").classList.add("hidden");});
   $("tgmLookup").addEventListener("click", async () => {
     const code=$("tgmStudentCode").value.trim();
     if(!code){tgmShow("tgmStudentResult","Enter a JTA registration code.","error");return;}
