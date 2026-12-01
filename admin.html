@@ -477,6 +477,8 @@
       const amount=field("Amount paid (₦)","number",0); amount.el.min="0"; amount.el.step="0.01"; amount.el.value="0";
       const paydate=field("Payment date","date"); paydate.el.value=new Date().toISOString().slice(0,10);
       const start=field("Access start date","date"); start.el.value=new Date().toISOString().slice(0,10);
+      const startNote=document.createElement("small"); startNote.textContent="Student portal access is granted immediately after approval. The subscription duration and expiry are calculated from this selected start date."; startNote.style.cssText="display:block;color:#526078;font-size:11px;line-height:1.45;margin:-2px 0 10px"; start.wrap.appendChild(startNote);
+      const startNote=document.createElement("small"); startNote.textContent="Student portal access remains immediate. The new subscription period and expiry are calculated from this selected start date."; startNote.style.cssText="display:block;color:#526078;font-size:11px;line-height:1.45;margin:-2px 0 10px"; start.wrap.appendChild(startNote);
       body.append(plan.wrap,amount.wrap,paydate.wrap,start.wrap);
       const approve=document.createElement("button"); approve.type="button"; approve.className="btn btn-success"; approve.textContent="Approve with selected plan";
       const reject=document.createElement("button"); reject.type="button"; reject.className="btn btn-danger"; reject.textContent="Reject";
