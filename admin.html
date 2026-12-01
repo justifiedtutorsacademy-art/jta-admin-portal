@@ -276,15 +276,32 @@
   const API = "https://jta-student-backend.justifiedtutorsacademy.workers.dev";
   let adminSecret = "";
   const ADMIN_SESSION_KEY = "jta_exam_admin_key";
+  const ADMIN_ACTIVITY_KEY = "jta_admin_last_activity";
+  const ADMIN_IDLE_LIMIT = 10 * 60 * 1000;
+  let adminIdleTimer = null;
   function saveAdminSession(secret) {
-    try { sessionStorage.setItem(ADMIN_SESSION_KEY, secret); } catch (_) {}
+    try { sessionStorage.setItem(ADMIN_SESSION_KEY, secret); sessionStorage.setItem(ADMIN_ACTIVITY_KEY, String(Date.now())); } catch (_) {}
   }
   function readAdminSession() {
-    try { return sessionStorage.getItem(ADMIN_SESSION_KEY) || ""; } catch (_) { return ""; }
+    try {
+      const secret = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
+      const last = Number(sessionStorage.getItem(ADMIN_ACTIVITY_KEY) || 0);
+      if (!secret || !last || Date.now() - last >= ADMIN_IDLE_LIMIT) { clearAdminSession(); return ""; }
+      return secret;
+    } catch (_) { return ""; }
   }
   function clearAdminSession() {
-    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); sessionStorage.removeItem(ADMIN_ACTIVITY_KEY); } catch (_) {}
+    if (adminIdleTimer) clearTimeout(adminIdleTimer);
+    adminIdleTimer = null;
   }
+  function touchAdminSession() {
+    if (!adminSecret) return;
+    try { sessionStorage.setItem(ADMIN_ACTIVITY_KEY, String(Date.now())); } catch (_) {}
+    if (adminIdleTimer) clearTimeout(adminIdleTimer);
+    adminIdleTimer = setTimeout(() => disconnect("Your administrator session ended after 10 minutes of inactivity. Please sign in again."), ADMIN_IDLE_LIMIT);
+  }
+  ["click", "keydown", "touchstart", "scroll"].forEach(type => document.addEventListener(type, touchAdminSession, {passive:true}));
   let applicationBusy = false;
   let directoryBusy = false;
   let currentApplications = [];
@@ -472,6 +489,12 @@
       const reject=document.createElement("button"); reject.type="button"; reject.className="btn btn-danger"; reject.textContent="Reject";
       approve.addEventListener("click",()=>reviewApplication(application.id,"approved",approve,reject,{plan:plan.el.value,amountPaid:amount.el.value,paymentDate:paydate.el.value,startDate:start.el.value}));
       reject.addEventListener("click",()=>reviewApplication(application.id,"rejected",approve,reject)); actions.append(approve,reject);
+    } else if ($("statusFilter").value === "rejected") {
+      const reactivate=document.createElement("button"); reactivate.type="button"; reactivate.className="btn btn-primary"; reactivate.textContent="Reactivate record (return to pending)";
+      const remove=document.createElement("button"); remove.type="button"; remove.className="btn btn-danger"; remove.textContent="Delete rejected record permanently";
+      reactivate.addEventListener("click",()=>manageRejectedRecord(application.id,"reactivate",reactivate,remove));
+      remove.addEventListener("click",()=>manageRejectedRecord(application.id,"delete",reactivate,remove));
+      actions.append(reactivate,remove);
     } else if ($("statusFilter").value === "approved") {
       const plan=field("Renew / change plan","select"); JTA_PLAN_OPTIONS.forEach(x=>plan.el.add(new Option(x,x))); plan.el.value=application.subscription_plan||"Standard";
       const amount=field("Amount paid (₦)","number"); amount.el.min="0"; amount.el.step="0.01"; amount.el.value="0";
@@ -582,6 +605,22 @@
       await refreshSummary(); await loadApplications();
     } catch (error) { alert("Could not update application: " + error.message); approve.disabled = false; reject.disabled = false; }
   }
+  async function manageRejectedRecord(id, action, primaryButton, secondaryButton) {
+    const message = action === "delete"
+      ? "Permanently delete this rejected student record? This cannot be undone."
+      : "Reactivate this rejected record by returning it to Pending applications?";
+    if (!confirm(message)) return;
+    primaryButton.disabled = true; secondaryButton.disabled = true;
+    try {
+      await apiRequest("/api/admin/applications/manage", {method:"POST", body:JSON.stringify({applicationId:id, action})});
+      showMessage($("listMessage"), action === "delete" ? "Rejected student record permanently deleted." : "Student record reactivated and returned to Pending applications.", "success");
+      await refreshSummary(); await loadApplications();
+    } catch (error) {
+      alert("Could not update student record: " + error.message);
+      primaryButton.disabled = false; secondaryButton.disabled = false;
+    }
+  }
+
   function makeCoachCard(coach) {
     const card = document.createElement("article"); card.className = "item";
     addText(card, "h3", coach.full_name || "Unnamed coach");
@@ -766,6 +805,7 @@
     try {
       await apiRequest("/api/admin/applications?status=pending");
       saveAdminSession(adminSecret);
+      touchAdminSession();
       $("loginPanel").classList.add("hidden"); $("dashboard").classList.remove("hidden"); $("statusFilter").value = "pending";
       await Promise.all([loadApplications(), loadCoaches(), refreshSummary()]);
       await loadAssignments();
@@ -955,7 +995,9 @@
   // Reuse the same-tab session shared with the exam-management pages.
   const savedAdminSecret = readAdminSession();
   if (savedAdminSecret) {
+    adminSecret = savedAdminSecret;
     $("adminKey").value = savedAdminSecret;
+    touchAdminSession();
     $("loginForm").requestSubmit();
   }
 })();
