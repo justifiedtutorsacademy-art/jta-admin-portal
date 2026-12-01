@@ -57,15 +57,10 @@
     #telegramManagement .item{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fff}
     #telegramManagement .item p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
     #telegramManagement .item-actions{display:flex;gap:8px;flex-wrap:wrap}
-
-.department-dashboard{margin:22px 0 28px;padding:18px;background:#fff;border:1px solid #e4e7f2;border-radius:18px}
-.department-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.department-stat{width:100%;text-align:left;cursor:pointer;border:1px solid #e0e3ef;background:#fff;color:inherit;font:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s,box-shadow .15s}
-.department-stat:hover,.department-stat:focus-visible{transform:translateY(-2px);border-color:#6654d9;box-shadow:0 8px 24px #352a8018;outline:none}
-.department-stat .stat-value{font-size:30px;font-weight:850;color:#18234b}
-.department-stat .stat-note{color:#6654d9;font-size:13px;font-weight:700}
-.department-record-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
-@media(max-width:700px){.department-stats{grid-template-columns:1fr}.department-dashboard{padding:14px}.department-stat{min-height:100px}}
+.department-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.department-stat{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.department-stat:hover,.department-stat:focus-visible{border-color:#6654d9;box-shadow:0 0 0 3px #6654d91a;outline:none}
+@media(max-width:640px){.department-stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -89,28 +84,27 @@
     </section>
  
     <section id="dashboard" class="hidden"><div class="admin-shell"><div class="drawer-shade" id="adminDrawerShade"></div><aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-heading"><strong>JTA ADMIN MENU</strong><button id="adminMenuClose" type="button">×</button></div><nav class="admin-nav">
-<button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
+<button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><a href="telegram-management%20(1).html"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Open the correct Telegram management portal</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
 <a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button type="button" data-admin-view="notifications"><span class="nav-ico">🔔</span><span><strong>Notification Centre</strong><small>Publish student updates and notices</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
       <div id="adminHome" class="admin-view active">
       <div class="intro"><div><p class="eyebrow">JTA management</p><h2>Dashboard overview</h2><p>Manage applications and your student-support team from one place.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">Administrator connected</span></div></div>
       <div class="stats" aria-label="Dashboard summary">
         <div class="stat"><div class="stat-top"><span class="stat-label">Pending applications</span><span class="stat-icon">…</span></div><div class="stat-value" id="pendingCount">—</div><div class="stat-note">Awaiting review</div></div>
-        <div class="stat"><div class="stat-top"><span class="stat-label">Registered students</span><span class="stat-icon">✓</span></div><div class="stat-value" id="approvedCount">—</div><div class="stat-note">Registered student accounts</div></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Approved students</span><span class="stat-icon">✓</span></div><div class="stat-value" id="approvedCount">—</div><div class="stat-note">Approved applications</div></div>
         <div class="stat"><div class="stat-top"><span class="stat-label">Rejected applications</span><span class="stat-icon">×</span></div><div class="stat-value" id="rejectedCount">—</div><div class="stat-note">Rejected applications</div></div>
         <div class="stat"><div class="stat-top"><span class="stat-label">Registered coaches</span><span class="stat-icon">★</span></div><div class="stat-value" id="coachCount">—</div><div class="stat-note">Coach accounts in the system</div></div>
       </div>
- 
-
-
       </div>
-      <section class="department-dashboard" aria-label="Student counts by department">
-        <div class="card-head"><div><h2>Students by department</h2><p class="subtext">Select a department to open its registered student records.</p></div></div>
-        <div class="department-stats">
-          <button type="button" class="stat department-stat" data-department="Science"><span class="stat-label">Science students</span><strong class="stat-value" id="scienceCount">—</strong><span class="stat-note">View Science records →</span></button>
-          <button type="button" class="stat department-stat" data-department="Arts"><span class="stat-label">Arts students</span><strong class="stat-value" id="artsCount">—</strong><span class="stat-note">View Arts records →</span></button>
-          <button type="button" class="stat department-stat" data-department="Commercial"><span class="stat-label">Commercial students</span><strong class="stat-value" id="commercialCount">—</strong><span class="stat-note">View Commercial records →</span></button>
+      <section class="card" id="departmentDashboardCard">
+        <div class="card-head"><div><h2>Registered students by department</h2><p class="subtext">Select a department to view its registered student records.</p></div><button class="btn btn-soft" id="refreshDepartmentCounts" type="button">↻ Refresh</button></div>
+        <div class="stats department-stats">
+          <button class="stat department-stat" type="button" data-department="Science"><div class="stat-top"><span class="stat-label">Science students</span><span class="stat-icon">⚛</span></div><div class="stat-value" id="scienceStudentCount">—</div><div class="stat-note">View Science records →</div></button>
+          <button class="stat department-stat" type="button" data-department="Arts"><div class="stat-top"><span class="stat-label">Arts students</span><span class="stat-icon">✎</span></div><div class="stat-value" id="artsStudentCount">—</div><div class="stat-note">View Arts records →</div></button>
+          <button class="stat department-stat" type="button" data-department="Commercial"><div class="stat-top"><span class="stat-label">Commercial students</span><span class="stat-icon">▤</span></div><div class="stat-value" id="commercialStudentCount">—</div><div class="stat-note">View Commercial records →</div></button>
         </div>
+        <div id="departmentDashboardMessage" class="status hidden" role="status" aria-live="polite"></div>
       </section>
+      </div>
       <div class="admin-view" id="view-applications"><div class="section-grid">
         <section class="card" id="studentApplications">
           <div class="card-head"><div><h2>Student applications</h2><p class="subtext">Review applications and approve eligible students.</p></div><span class="pill">Students</span></div>
@@ -134,11 +128,7 @@
           <div><label class="toolbar-label" for="studentDirectoryQuery">Search students</label><input id="studentDirectoryQuery" type="search" minlength="2" maxlength="120" placeholder="Name, JTA code, phone, parent phone, data phone or email…" required></div>
           <button class="btn btn-primary" id="studentDirectorySearchButton" type="submit">⌕ Search students</button>
         </form>
-        <div class="department-record-toolbar">
-          <span class="note" id="departmentRecordsHeading">All student records</span>
-          <button type="button" class="btn btn-soft" id="clearDepartmentFilter">Show all / clear department filter</button>
-        </div>
-        <p class="note">Department lists show registered (approved) student accounts. Search across pending, approved and rejected registrations. Passwords and password hashes are never displayed.</p>
+        <p class="note">Search across pending, approved and rejected registrations. Passwords and password hashes are never displayed.</p>
         <div id="studentDirectoryMessage" class="status" role="status" aria-live="polite">Enter a student's name, JTA code, phone number or email address to search.</div>
         <div id="studentDirectoryResults" class="list" aria-live="polite"></div>
       </section></div>
@@ -559,39 +549,6 @@
     directoryField(fields,"Access status",student.access_status);
     content.appendChild(fields); card.appendChild(content); return card;
   }
-  let activeDepartmentFilter = "";
-  async function loadDepartmentStudents(department) {
-    if (!adminSecret) return;
-    activeDepartmentFilter = department || "";
-    $("departmentRecordsHeading").textContent = activeDepartmentFilter ? activeDepartmentFilter + " registered students" : "All student records";
-    $("studentDirectoryResults").replaceChildren();
-    showMessage($("studentDirectoryMessage"), activeDepartmentFilter ? "Loading " + activeDepartmentFilter + " student records…" : "Loading registered student records…");
-    setAdminView("student-directory");
-    try {
-      const url = "/api/admin/department-students" + (activeDepartmentFilter ? "?department=" + encodeURIComponent(activeDepartmentFilter) : "");
-      const result = await apiRequest(url);
-      const students = Array.isArray(result.students) ? result.students : [];
-      if (!students.length) {
-        showMessage($("studentDirectoryMessage"), "No registered students found" + (activeDepartmentFilter ? " in " + activeDepartmentFilter : "") + ".", "success");
-        return;
-      }
-      students.forEach(student => $("studentDirectoryResults").appendChild(makeDirectoryProfile(student)));
-      showMessage($("studentDirectoryMessage"), students.length + " registered " + (activeDepartmentFilter ? activeDepartmentFilter + " " : "") + "student record(s) found.", "success");
-    } catch (error) {
-      showMessage($("studentDirectoryMessage"), "Could not load department records: " + error.message, "error");
-      if (/unauthorized|admin access denied/i.test(error.message)) disconnect("Your administrator session was rejected. Please sign in again.");
-    }
-  }
-  document.querySelectorAll(".department-stat[data-department]").forEach(button => {
-    button.addEventListener("click", () => loadDepartmentStudents(button.dataset.department));
-  });
-  $("clearDepartmentFilter").addEventListener("click", () => {
-    activeDepartmentFilter = "";
-    $("departmentRecordsHeading").textContent = "All student records";
-    $("studentDirectoryResults").replaceChildren();
-    showMessage($("studentDirectoryMessage"), "Enter a student's name, JTA code, phone number or email address to search.");
-  });
-
   async function searchStudentDirectory(event) {
     if(event) event.preventDefault();
     if(directoryBusy)return;
@@ -609,6 +566,39 @@
       showMessage($("studentDirectoryMessage"),"Could not search student records: "+error.message,"error");
       if(/unauthorized|admin access denied/i.test(error.message))disconnect("Your administrator session was rejected. Please sign in again.");
     } finally {directoryBusy=false;$("studentDirectorySearchButton").disabled=false;}
+  }
+
+
+  async function loadDepartmentStudents(department) {
+    if (!adminSecret) return;
+    setAdminView("student-directory");
+    $("studentDirectoryQuery").value = "";
+    $("studentDirectoryResults").replaceChildren();
+    showMessage($("studentDirectoryMessage"), "Loading " + department + " registered student records…");
+    try {
+      const result = await apiRequest("/api/admin/department-students?department=" + encodeURIComponent(department));
+      const students = Array.isArray(result.students) ? result.students : [];
+      if (!students.length) { showMessage($("studentDirectoryMessage"), "No registered " + department + " students were found."); return; }
+      students.forEach(student => $("studentDirectoryResults").appendChild(makeDirectoryProfile(student)));
+      showMessage($("studentDirectoryMessage"), students.length + " registered " + department + " student record(s).", "success");
+    } catch (error) {
+      showMessage($("studentDirectoryMessage"), "Could not load " + department + " records: " + error.message, "error");
+    }
+  }
+  async function refreshDepartmentCounts() {
+    if (!adminSecret) return;
+    try {
+      const result = await apiRequest("/api/admin/department-counts");
+      const counts = result.counts || {};
+      $("scienceStudentCount").textContent = String(counts.Science ?? 0);
+      $("artsStudentCount").textContent = String(counts.Arts ?? 0);
+      $("commercialStudentCount").textContent = String(counts.Commercial ?? 0);
+      $("departmentDashboardMessage").classList.add("hidden");
+    } catch (error) {
+      $("departmentDashboardMessage").textContent = "Department totals could not be loaded: " + error.message;
+      $("departmentDashboardMessage").classList.remove("hidden");
+      ["scienceStudentCount","artsStudentCount","commercialStudentCount"].forEach(id => $(id).textContent = "—");
+    }
   }
 
   async function loadApplications() {
@@ -803,14 +793,7 @@
         if ($(listTarget)) $(listTarget).textContent = String(count);
       } catch (_) { $(target).textContent = "—"; const listTarget = status + "ListCount"; if ($(listTarget)) $(listTarget).textContent = "—"; }
     }));
-    const departments = ["Science", "Arts", "Commercial"];
-    await Promise.all(departments.map(async department => {
-      const id = department.toLowerCase() + "Count";
-      try {
-        const result = await apiRequest("/api/admin/department-students?department=" + encodeURIComponent(department));
-        $(id).textContent = String(Array.isArray(result.students) ? result.students.length : 0);
-      } catch (_) { $(id).textContent = "—"; }
-    }));
+    await refreshDepartmentCounts();
   }
   function disconnect(message = "You have disconnected.") {
     clearAdminSession();
@@ -858,6 +841,8 @@
   });
   $("refreshButton").addEventListener("click", loadApplications);
   $("studentDirectoryForm").addEventListener("submit", searchStudentDirectory);
+  document.querySelectorAll("[data-department]").forEach(button => button.addEventListener("click", () => loadDepartmentStudents(button.dataset.department)));
+  $("refreshDepartmentCounts").addEventListener("click", refreshDepartmentCounts);
   $("studentSearch").addEventListener("input", renderApplicationList);
   $("statusFilter").addEventListener("change", () => {
     $("studentSearch").value = "";
