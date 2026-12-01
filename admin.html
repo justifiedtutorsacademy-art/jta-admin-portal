@@ -127,7 +127,7 @@
           <div><label class="toolbar-label" for="studentDirectoryQuery">Search students</label><input id="studentDirectoryQuery" type="search" minlength="2" maxlength="120" placeholder="Name, JTA code, phone, parent phone, data phone or email…" required></div>
           <button class="btn btn-primary" id="studentDirectorySearchButton" type="submit">⌕ Search students</button>
         </form>
-        <p class="note">Search across pending, approved and rejected registrations. Passwords and password hashes are never displayed.</p>
+        <p class="note">Search across pending, approved and rejected registrations. Existing passwords are securely hashed and cannot be viewed. For approved students, use the controls on each record to reset a password or revoke/restore portal access.</p>
         <div id="studentDirectoryMessage" class="status" role="status" aria-live="polite">Enter a student's name, JTA code, phone number or email address to search.</div>
         <div id="studentDirectoryResults" class="list" aria-live="polite"></div>
       </section></div>
@@ -545,8 +545,47 @@
     directoryField(fields,"Subscription plan",student.subscription_plan);
     directoryField(fields,"Amount paid",student.amount_paid==null?"Not recorded":student.amount_paid);
     directoryField(fields,"Subscription expiry",student.subscription_expiry);
-    directoryField(fields,"Access status",student.access_status);
-    content.appendChild(fields); card.appendChild(content); return card;
+    const expiry = student.subscription_expiry ? new Date(student.subscription_expiry + "T23:59:59") : null;
+    const expired = !!expiry && expiry < new Date();
+    const suspended = String(student.access_status || "").toLowerCase() === "suspended";
+    const effectiveStatus = suspended ? "Suspended" : expired ? "Expired — portal blocked" : student.subscription_expiry ? "Active" : (student.access_status || "Legacy");
+    directoryField(fields,"Portal access",effectiveStatus);
+    content.appendChild(fields);
+
+    if (student.status === "approved" && student.student_code) {
+      const actions=document.createElement("div"); actions.className="item-actions";
+      const accessButton=document.createElement("button"); accessButton.type="button";
+      accessButton.className="btn " + (suspended ? "btn-success" : "btn-danger");
+      accessButton.textContent=suspended ? "Restore portal access" : "Revoke portal access";
+      accessButton.addEventListener("click", async()=>{
+        const action=suspended ? "reactivate" : "suspend";
+        const verb=suspended ? "restore" : "revoke";
+        if(!confirm("Are you sure you want to "+verb+" portal access for "+(student.full_name||student.student_code)+"?"))return;
+        accessButton.disabled=true;
+        try{
+          const result=await apiRequest("/api/admin/student-access",{method:"POST",body:JSON.stringify({studentCode:student.student_code,action})});
+          showMessage($("studentDirectoryMessage"),result.message||"Student access updated.","success");
+          await searchStudentDirectory();
+        }catch(error){alert("Could not "+verb+" access: "+error.message);accessButton.disabled=false;}
+      });
+      const resetButton=document.createElement("button"); resetButton.type="button"; resetButton.className="btn btn-primary"; resetButton.textContent="Reset student password";
+      resetButton.addEventListener("click",async()=>{
+        const password=prompt("Enter a new temporary password for "+(student.full_name||student.student_code)+" (at least 8 characters).");
+        if(password===null)return;
+        if(password.length<8){alert("Use a password of at least 8 characters.");return;}
+        const confirmation=prompt("Re-enter the new temporary password to confirm.");
+        if(confirmation===null)return;
+        if(password!==confirmation){alert("The passwords do not match.");return;}
+        resetButton.disabled=true;
+        try{
+          const result=await apiRequest("/api/admin/student-password-reset",{method:"POST",body:JSON.stringify({studentCode:student.student_code,newPassword:password})});
+          alert(result.message||"Password reset. The student must sign in again using the new password.");
+        }catch(error){alert("Could not reset password: "+error.message);}
+        finally{resetButton.disabled=false;}
+      });
+      actions.append(accessButton,resetButton); content.appendChild(actions);
+    }
+    card.appendChild(content); return card;
   }
   async function searchStudentDirectory(event) {
     if(event) event.preventDefault();
