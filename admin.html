@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17135B">
+  <title>JTA | Administrator Dashboard — Telegram + Bulk Links</title>
+  <style>
+    :root{--navy:#17135B;--navy2:#2a237a;--blue:#2459D3;--purple:#6D35C8;--pink:#C13BD5;--gold:#6D35C8;--bg:#F4F5FF;--white:#fff;--text:#17213D;--muted:#66708A;--border:#DCE2F2;--green:#087f5b;--red:#b42332;--shadow:0 12px 32px rgba(45,38,125,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    button,input,select{font:inherit}button{cursor:pointer;transition:transform .15s,filter .15s}button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed}
+    .topbar{background:linear-gradient(125deg,var(--navy),var(--navy2));color:#fff;border-bottom:5px solid var(--purple);padding:23px 0}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:19px;font-weight:900;letter-spacing:-1px;box-shadow:0 5px 16px #0002}.brand h1{margin:0;font-size:clamp(20px,3vw,27px);line-height:1.2}.brand p{margin:5px 0 0;color:#dbe7f7;font-size:14px}.topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}.secure-label{font-size:12px;border:1px solid #ffffff45;background:#ffffff12;padding:8px 12px;border-radius:999px;white-space:nowrap}
+    main{padding:28px 0 48px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:11px;margin:0 0 6px}.intro h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.035em;line-height:1.15;margin:0}.intro p{color:var(--muted);margin:8px 0 0}.card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.card h2{font-size:19px;letter-spacing:-.02em;margin:0}.subtext{font-size:13px;color:var(--muted);margin:5px 0 0}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;background:#eeeaff;color:var(--purple);font-size:12px;font-weight:800;white-space:nowrap}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+    .login-card{max-width:540px;margin:30px auto;padding:clamp(22px,5vw,34px)}.login-icon{width:54px;height:54px;border-radius:16px;background:#eeeaff;color:var(--purple);display:grid;place-items:center;font-size:25px;margin-bottom:16px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:750;margin:13px 0 7px}input,select{width:100%;min-height:46px;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;background:#fff;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2459a91b}.btn{border:0;border-radius:10px;min-height:44px;padding:10px 15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--blue);color:#fff}.btn-gold{background:var(--gold);color:var(--navy)}.btn-soft{background:#eaf0f8;color:var(--navy)}.btn-danger{background:#fff0f0;color:var(--red)}.btn-success{background:var(--green);color:#fff}.btn-block{width:100%;margin-top:17px}.status{padding:12px 14px;border-radius:11px;background:#f0efff;color:var(--navy);overflow-wrap:anywhere;margin-top:14px;font-size:14px}.status.error{background:#fff0f0;color:#9b1c1c}.status.success{background:#e9f8ef;color:#17623b}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:17px;box-shadow:0 5px 20px #142b4a08;min-width:0}.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.stat-label{color:var(--muted);font-size:12px;font-weight:750}.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#eef0ff;color:var(--purple);font-weight:900}.stat-value{font-size:29px;font-weight:850;letter-spacing:-.04em;margin-top:10px;line-height:1.1}.stat-note{font-size:12px;color:var(--muted);margin-top:6px}
+    .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.toolbar .btn{min-width:150px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.item{border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0;background:linear-gradient(180deg,#fff,#fcfdff)}.item h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}.item p{margin:7px 0;font-size:13px;color:#42526a;overflow-wrap:anywhere}.code{color:var(--blue)!important;font-weight:850}.item-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.item-actions .btn{flex:1;min-width:100px}.empty{border:1px dashed #cbd5e1;border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);grid-column:1/-1}.empty strong{display:block;color:var(--text);margin-bottom:4px}.section-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.section-grid .card{height:100%}.toolbar-label{margin-top:0}.note{font-size:12px;color:var(--muted);margin-top:12px}.admin-session{display:flex;align-items:center;justify-content:space-between;gap:16px}.admin-session p{margin:5px 0 0;color:var(--muted);font-size:13px}.admin-session .btn{flex-shrink:0}footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+    @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid{grid-template-columns:1fr}.list{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.secure-label{display:none}}
+    @media(max-width:520px){.wrap{width:min(100% - 22px,1120px)}.topbar{padding:18px 0}.brand-mark{width:42px;height:42px;border-radius:13px}.card{padding:17px;border-radius:15px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:25px}.stat-icon{width:29px;height:29px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{grid-template-columns:1fr}.toolbar .btn{width:100%}.admin-session{align-items:stretch;flex-direction:column}.admin-session .btn{width:100%}.item-actions .btn{flex-basis:100%}}
+
+/* Student-portal-style admin navigation */
+.admin-shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:75vh}.admin-sidebar{background:#fff;border-right:1px solid var(--border);padding:26px 17px;position:sticky;top:0;height:100vh;overflow:auto}.sidebar-heading{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 22px;color:#98a1b4;font-size:12px;font-weight:900;letter-spacing:2px}.sidebar-heading button{border:0;background:#f3f4fa;border-radius:10px;padding:7px 12px;font-size:21px;color:#536176}.admin-nav{display:grid;gap:10px}.admin-nav button,.admin-nav>a{border:0;background:#fff;color:#596579;text-align:left;padding:16px;border-radius:18px;font-weight:750;font-size:15px;display:flex;align-items:center;gap:13px;min-height:62px;box-shadow:0 8px 22px rgba(45,53,110,.08);text-decoration:none}.admin-nav button.active{background:#f1efff;color:#5547aa;border-left:5px solid #6D35C8;padding-left:11px}.nav-ico{font-size:20px;width:24px;text-align:center;color:#8993aa}.admin-nav a strong,.admin-nav a small{display:block}.admin-nav a strong{font-size:13px}.admin-nav a small{font-size:11px;color:var(--muted);margin-top:3px}.sidebar-footer{margin:34px 8px 8px;padding:19px 15px;border:1px solid #e6e1f5;border-radius:18px;background:#f7f4ff;color:#8b91a3;font-size:12px}.sidebar-footer strong{display:block;color:#6D35C8;margin-bottom:5px}.admin-content{min-width:0;padding:25px 22px 40px}.mobile-menu{display:none;border:0;border-radius:10px;background:#fff;color:var(--navy);padding:9px 13px;font-size:22px}.drawer-shade{display:none}.admin-view{display:none}.admin-view.active{display:block}.section-grid{display:block}.section-grid>.card{display:none}.section-grid>.card.active{display:block}.admin-view .card{max-width:1100px}
+@media(max-width:850px){.admin-shell{display:block}.admin-sidebar{position:fixed;z-index:50;left:0;top:0;bottom:0;width:min(84vw,330px);height:100dvh;transform:translateX(-105%);transition:transform .22s;box-shadow:12px 0 35px #142b4a22}.admin-sidebar.open{transform:translateX(0)}.drawer-shade.show{display:block;position:fixed;inset:0;background:#17243877;z-index:40}.mobile-menu{display:inline-grid;place-items:center}.admin-content{padding:18px 12px 34px}}
+  
+    .application-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+    .application-filter{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:999px;padding:10px 14px;font-weight:750}
+    .application-filter span{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;margin-left:5px;border-radius:99px;background:#eef0ff;color:var(--purple);font-size:12px}
+    .application-filter.active{background:#eeeaff;border-color:var(--purple);color:var(--purple)}
+    .application-row{background:#fff;border:1px solid var(--border);border-radius:13px;padding:0;margin:10px 0;overflow:hidden}
+    .application-row summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;cursor:pointer}
+    .application-row summary::-webkit-details-marker{display:none}
+    .application-row .student-primary{min-width:0}
+    .application-row .student-primary strong{display:block;font-size:15px}
+    .application-row .student-primary small{display:block;color:var(--muted);overflow-wrap:anywhere}
+    .application-row .student-status{white-space:nowrap;border-radius:99px;padding:5px 9px;background:#eeeaff;color:var(--purple);font-size:11px;font-weight:800}
+    .application-row .application-details{padding:4px 14px 15px;border-top:1px solid var(--border)}
+    .application-row .application-details p{margin:7px 0;font-size:13px;overflow-wrap:anywhere}
+    .application-row .item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .application-row .item-actions button{flex:1;min-width:150px}
+    .application-row label{min-width:170px;flex:1}
+    @media(max-width:520px){.application-filter{flex:1;padding:9px 10px}.application-filters #refreshButton{width:100%}.application-row summary{padding:12px}.application-row .item-actions button{min-width:100%}}
+
+    .student-search-wrap{margin:12px 0}
+    .student-search-wrap input{display:block;width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--text);outline:none}
+    .student-search-wrap input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(109,53,200,.12)}
+
+    .directory-profile{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0}
+    .directory-photo{width:112px;height:132px;object-fit:cover;border-radius:12px;background:#eef0ff;border:1px solid var(--border)}
+    .directory-photo-placeholder{width:112px;height:132px;border-radius:12px;background:#eef0ff;color:var(--purple);display:grid;place-items:center;font-weight:900;font-size:24px}
+    .directory-profile h3{margin:0 0 4px;font-size:16px;overflow-wrap:anywhere}.directory-profile .directory-code{font-weight:850;color:var(--blue);font-size:13px}
+    .directory-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px}.directory-field{min-width:0;font-size:12px;overflow-wrap:anywhere}.directory-field small{display:block;color:var(--muted);font-weight:700;margin-bottom:2px}.directory-field strong{font-weight:650;color:var(--text)}
+    @media(max-width:520px){.directory-profile{grid-template-columns:76px minmax(0,1fr);gap:11px;padding:12px}.directory-photo,.directory-photo-placeholder{width:76px;height:96px}.directory-fields{grid-template-columns:1fr}}
+
+
+    #telegramManagement .card h2{font-size:17px}
+    #telegramManagement .plans{display:flex;gap:10px;flex-wrap:wrap}
+    #telegramManagement .plans label{display:flex;align-items:center;gap:6px;font-weight:600}
+    #telegramManagement .plans input{width:auto;min-height:auto}
+    #telegramManagement .item{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fff}
+    #telegramManagement .item p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+    #telegramManagement .item-actions{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">JTA</div><div><h1>Justified Tutor's Academy</h1><p>Administrator workspace · Student success starts here</p></div></div>
+      <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="adminMenuOpen" type="button" aria-label="Open menu">☰</button><div class="secure-label">● Admin · Telegram + Bulk Links enabled</div></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card login-card" id="loginPanel">
+      <div class="login-icon" aria-hidden="true">🔐</div>
+      <p class="eyebrow">Welcome back</p><h2>Administrator access</h2>
+      <p class="subtext">Enter your existing Cloudflare administrator secret to manage student applications and coach accounts. Never share this secret with students or coaches.</p>
+      <form id="loginForm">
+        <label for="adminKey">Administrator secret</label>
+        <input id="adminKey" type="password" autocomplete="current-password" required placeholder="Enter your admin secret">
+        <button class="btn btn-primary btn-block" type="submit" id="loginButton">Connect to dashboard <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="loginMessage" class="status hidden" role="status" aria-live="polite"></div>
+    </section>
+ 
+    <section id="dashboard" class="hidden"><div class="admin-shell"><div class="drawer-shade" id="adminDrawerShade"></div><aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-heading"><strong>JTA ADMIN MENU</strong><button id="adminMenuClose" type="button">×</button></div><nav class="admin-nav">
+<button class="active" data-admin-view="home"><span class="nav-ico">⌂</span>Dashboard</button><button type="button" data-admin-view="telegram"><span class="nav-ico">➤</span><span><strong>Telegram Bot Access</strong><small>Linking, groups and individual access</small></span></button><button type="button" data-admin-view="bulk-links"><span class="nav-ico">↗</span><span><strong>Bulk Student Links</strong><small>Publish community links to student portal</small></span></button><button data-admin-view="applications"><span class="nav-ico">♙</span>Student Applications</button><button data-admin-view="student-directory"><span class="nav-ico">▣</span>Student Records</button><button data-admin-view="coaches"><span class="nav-ico">♧</span>Coach Management</button><button data-admin-view="assignments"><span class="nav-ico">▤</span>Student Assignments</button>
+<a href="materials-management.html"><span class="nav-ico">▣</span><span><strong>Learning Materials</strong><small>Upload, publish and manage materials</small></span><span class="option-arrow">›</span></a><a href="material-access.html"><span class="nav-ico">★</span><span><strong>Premium Material Access</strong><small>Manage premium restrictions</small></span><span class="option-arrow">›</span></a><a href="community-groups-management.html"><span class="nav-ico">☷</span><span><strong>Community & Class Groups</strong><small>Telegram and WhatsApp groups</small></span><span class="option-arrow">›</span></a><a href="exam-management.html"><span class="nav-ico">▣</span><span><strong>Examination Management</strong><small>Questions, tests and results</small></span><span class="option-arrow">›</span></a><a href="analytics.html"><span class="nav-ico">▥</span><span><strong>Analytics Dashboard</strong><small>Performance reports</small></span><span class="option-arrow">›</span></a><a href="public-mock-admin.html"><span class="nav-ico">🌐</span><span><strong>Public Mock Admin</strong><small>Manage public mock exams, candidates and results</small></span><span class="option-arrow">›</span></a><button type="button" data-admin-view="paid-class-link"><span class="nav-ico">↗</span><span><strong>Open Mock Redirect</strong><small>Change post-exam website URL</small></span></button><button type="button" data-admin-view="notifications"><span class="nav-ico">🔔</span><span><strong>Notification Centre</strong><small>Publish student updates and notices</small></span></button><button data-admin-view="session"><span class="nav-ico">⋯</span>Admin Session</button></nav><div class="sidebar-footer"><strong>300+ IN JAMB IS OUR CALLING</strong>Empowering Students for Academic Excellence</div></aside><div class="admin-content">
+      <div id="adminHome" class="admin-view active">
+      <div class="intro"><div><p class="eyebrow">JTA management</p><h2>Dashboard overview</h2><p>Manage applications and your student-support team from one place.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill">Administrator connected</span></div></div>
+      <div class="stats" aria-label="Dashboard summary">
+        <div class="stat"><div class="stat-top"><span class="stat-label">Pending applications</span><span class="stat-icon">…</span></div><div class="stat-value" id="pendingCount">—</div><div class="stat-note">Awaiting review</div></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Registered students</span><span class="stat-icon">✓</span></div><div class="stat-value" id="approvedCount">—</div><div class="stat-note">Registered student accounts</div></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Rejected applications</span><span class="stat-icon">×</span></div><div class="stat-value" id="rejectedCount">—</div><div class="stat-note">Rejected applications</div></div>
+        <div class="stat"><div class="stat-top"><span class="stat-label">Registered coaches</span><span class="stat-icon">★</span></div><div class="stat-value" id="coachCount">—</div><div class="stat-note">Coach accounts in the system</div></div>
+      </div>
+ 
+
+
+      </div>
+      <div class="admin-view" id="view-applications"><div class="section-grid">
+        <section class="card" id="studentApplications">
+          <div class="card-head"><div><h2>Student applications</h2><p class="subtext">Review applications and approve eligible students.</p></div><span class="pill">Students</span></div>
+          <div class="application-filters" role="group" aria-label="Choose student application list">
+            <button type="button" class="application-filter active" data-status="pending">Pending <span id="pendingListCount">—</span></button>
+            <button type="button" class="application-filter" data-status="approved">Approved <span id="approvedListCount">—</span></button>
+            <button type="button" class="application-filter" data-status="rejected">Rejected <span id="rejectedListCount">—</span></button>
+            <button class="btn btn-soft" id="refreshButton" type="button">↻ Refresh</button>
+            <select id="statusFilter" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+          </div>
+          <div class="student-search-wrap">
+            <label class="toolbar-label" for="studentSearch">Find a student</label>
+            <input id="studentSearch" type="search" placeholder="Search name, JTA code, phone, email or department…" autocomplete="off">
+          </div>
+          <div id="listMessage" class="status" role="status" aria-live="polite">Connect to load applications.</div>
+          <div id="applications" class="list"></div>
+        </section></div></div>
+      <div class="admin-view" id="view-student-directory"><section class="card" id="studentDirectoryCard">
+        <div class="card-head"><div><h2>Student Records</h2><p class="subtext">Search the complete registration record, including contact numbers and the uploaded profile photograph.</p></div><span class="pill">Private admin records</span></div>
+        <form id="studentDirectoryForm" class="toolbar" autocomplete="off">
+          <div><label class="toolbar-label" for="studentDirectoryQuery">Search students</label><input id="studentDirectoryQuery" type="search" minlength="2" maxlength="120" placeholder="Name, JTA code, phone, parent phone, data phone or email…" required></div>
+          <button class="btn btn-primary" id="studentDirectorySearchButton" type="submit">⌕ Search students</button>
+        </form>
+        <p class="note">Search across pending, approved and rejected registrations. Passwords and password hashes are never displayed.</p>
+        <div id="studentDirectoryMessage" class="status" role="status" aria-live="polite">Enter a student's name, JTA code, phone number or email address to search.</div>
+        <div id="studentDirectoryResults" class="list" aria-live="polite"></div>
+      </section></div>
+      <div class="admin-view" id="view-coaches"><div class="section-grid">
+        <section class="card" id="coachManagement">
+          <div class="card-head"><div><h2>Coach management</h2><p class="subtext">Create coach accounts and review the coaches registered in JTA.</p></div><span class="pill">Team</span></div>
+          <form id="coachForm">
+            <div class="field-grid">
+              <div class="field full"><label for="coachName">Coach's full name</label><input id="coachName" name="full_name" required maxlength="120" autocomplete="name" placeholder="Enter full name"></div>
+              <div class="field"><label for="coachEmail">Email address</label><input id="coachEmail" name="email" type="email" required autocomplete="email" placeholder="coach@example.com"></div>
+              <div class="field"><label for="coachPhone">Phone number</label><input id="coachPhone" name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="Coach's phone"></div>
+              <div class="field full"><label for="coachPassword">Temporary password</label><input id="coachPassword" name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"><p class="note">Use a strong, unique password and share it privately with the coach.</p></div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="createCoachButton">＋ Create coach account</button>
+          </form>
+          <div id="coachMessage" class="status hidden" role="status" aria-live="polite"></div>
+          <div class="card-head" style="margin-top:25px;margin-bottom:10px"><div><h2 style="font-size:16px">Registered coaches</h2><p class="subtext">Coach names, contact details and account status.</p></div><button class="btn btn-soft" type="button" id="refreshCoachesButton">↻ Refresh</button></div>
+          <div id="coachesMessage" class="status" role="status" aria-live="polite">Coach list has not been loaded yet.</div>
+          <div id="coaches" class="list"></div>
+          <p class="note">Student assignment and follow-up notes need their own backend endpoints; this page will not claim those actions are available until they are implemented.</p>
+        </section>
+      </div></div>
+      <div class="admin-view" id="view-assignments"><section class="card" id="assignmentManagement">
+        <div class="card-head"><div><h2>Student–coach assignments</h2><p class="subtext">Assign an approved student, transfer them to another active coach, or end an assignment without deleting student history.</p></div><span class="pill">Assignments</span></div>
+        <form id="assignmentForm">
+          <div class="field-grid">
+            <div class="field"><label for="assignmentCoach">Active coach</label><select id="assignmentCoach" required><option value="">Load coaches first</option></select></div>
+            <div class="field"><label for="assignmentStudent">Approved student</label><select id="assignmentStudent" required><option value="">Load students first</option></select></div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="assignStudentButton">Assign / transfer student</button>
+        </form>
+        <div id="assignmentMessage" class="status" role="status" aria-live="polite">Connect to load approved students and assignments.</div>
+        <div class="card-head" style="margin-top:25px;margin-bottom:10px"><div><h2 style="font-size:16px">Approved students and current assignments</h2><p class="subtext">Ending an assignment does not delete attendance, scores or follow-up notes.</p></div><button class="btn btn-soft" type="button" id="refreshAssignmentsButton">↻ Refresh</button></div>
+        <div id="assignments" class="list"></div>
+      </section></div>
+
+      <div class="admin-view" id="view-telegram">
+        <section class="card" id="telegramManagement">
+          <div class="card-head">
+            <div><h2>Telegram Bot Management</h2><p class="subtext">Configure Telegram channels, class groups and individual student access. This page uses your existing administrator session.</p></div>
+            <span class="pill">Telegram integration</span>
+          </div>
+          <section class="card" style="box-shadow:none;margin:0 0 18px;padding:16px">
+            <h2>Add a Telegram channel or group</h2>
+            <p class="subtext">Use the numeric Telegram chat ID (usually starts with -100). The JTA bot must be an administrator in the target chat.</p>
+            <div class="field-grid">
+              <div class="field"><label for="tgmTitle">Display title</label><input id="tgmTitle" placeholder="e.g. JTA General Information"></div>
+              <div class="field"><label for="tgmChatId">Telegram chat ID</label><input id="tgmChatId" placeholder="-1001234567890"></div>
+              <div class="field"><label for="tgmScope">Access scope</label><select id="tgmScope"><option value="general">General information / special seminars</option><option value="department">Department class group</option><option value="subject">Subject class group</option></select></div>
+              <div class="field"><label for="tgmDepartment">Department</label><select id="tgmDepartment"><option value="">Not applicable</option><option>Science</option><option>Arts</option><option>Commercial</option></select></div>
+              <div class="field"><label for="tgmSubject">Subject (subject groups only)</label><input id="tgmSubject" placeholder="e.g. Mathematics"></div>
+              <div class="field"><label for="tgmSortOrder">Display order</label><input id="tgmSortOrder" type="number" value="100"></div>
+            </div>
+            <div class="note" style="margin:12px 0">All active students in the selected department receive access to every relevant class group. Their paid subscription expiry date controls how long access lasts; plan checkboxes are not used.</div>
+            <button class="btn btn-primary" id="tgmAddGroup" type="button">Save Telegram group</button>
+            <div id="tgmGroupStatus" class="status hidden" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="card" style="box-shadow:none;margin:0 0 18px;padding:16px">
+            <h2>Bulk register Telegram class groups</h2>
+            <p class="subtext">Register many groups at once using their numeric Telegram chat IDs. This does not publish permanent invite links: the bot creates a separate one-use invitation for each eligible student.</p>
+            <p class="note">One group per line: <strong>scope|department|subject|title|chat ID|display order</strong></p>
+            <p class="note">Examples:<br><code>department|Science||JTA Science Class|-1001111111111|20</code><br><code>subject|Science|Physics|JTA Science Physics|-1002222222222|21</code><br><code>general|||JTA General Channel|-1005942033100|10</code></p>
+            <textarea id="tgmBulkGroups" rows="7" style="width:100%;min-height:160px;padding:13px;border:1px solid var(--border);border-radius:12px;font:13px/1.6 ui-monospace,monospace" placeholder="department|Science||JTA Science Class|-1001111111111|20"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+              <button class="btn btn-primary" id="tgmPublishBulkGroups" type="button">Register all Telegram groups</button>
+              <button class="btn btn-soft" id="tgmClearBulkGroups" type="button">Clear</button>
+            </div>
+            <div id="tgmBulkGroupStatus" class="status hidden" role="status" aria-live="polite"></div>
+          </section>
+          <section class="card" style="box-shadow:none;margin:0 0 18px;padding:16px">
+            <div class="card-head"><div><h2>Configured Telegram groups</h2><p class="subtext">Review or remove configured channels and groups.</p></div><button class="btn btn-soft" id="tgmRefreshGroups" type="button">↻ Refresh list</button></div>
+            <div id="tgmGroupsList" class="list"><div class="empty">Open Telegram Bot Access to load configured groups.</div></div>
+          </section>
+          <section class="card" style="box-shadow:none;margin:0;padding:16px">
+            <h2>Individual student access</h2>
+            <p class="subtext">Grant or revoke access to a specific class group regardless of normal plan rules. General channels remain available after subscription expiry.</p>
+            <div class="field-grid">
+              <div class="field"><label for="tgmStudentCode">JTA registration code</label><input id="tgmStudentCode" placeholder="JTA2027-0001"></div>
+              <div class="field"><label for="tgmOverrideChat">Telegram group</label><select id="tgmOverrideChat"><option value="">Load groups first</option></select></div>
+            </div>
+            <button class="btn btn-primary" id="tgmLookup" type="button">Find student</button>
+            <div id="tgmStudentResult" class="status hidden" role="status" aria-live="polite"></div>
+            <div id="tgmOverrideActions" class="hidden">
+              <button class="btn btn-success" id="tgmGrant" type="button">Grant individual access</button>
+              <button class="btn btn-danger" id="tgmRevoke" type="button">Revoke individual access</button>
+              <button class="btn btn-soft" id="tgmReset" type="button">Reset to plan rules</button>
+            </div>
+          </section>
+        </section>
+      </div>
+
+
+      <div class="admin-view" id="view-bulk-links">
+        <section class="card">
+          <div class="card-head">
+            <div><h2>Bulk Student Portal Links</h2><p class="subtext">Publish multiple WhatsApp community links at once. Saved links appear in students' Community & Class Groups page, filtered by department.</p></div>
+            <span class="pill">Bulk publishing</span>
+          </div>
+          <div class="status" style="display:block">
+            <strong>Important:</strong> Use this page for WhatsApp community links. Do not paste Telegram class-group invitation links here. Telegram class groups must be registered under Telegram Bot Access so each student receives a personal, time-limited invitation and expiry enforcement remains active.
+          </div>
+          <p class="note">Paste one link per line using this format: <strong>scope | department | subject | title | WhatsApp invite URL | display order</strong></p>
+          <p class="note">For a general link, use <code>general|||JTA General WhatsApp|https://chat.whatsapp.com/INVITECODE|10</code></p>
+          <p class="note">For a department link, use <code>department|Science||Science WhatsApp Class|https://chat.whatsapp.com/INVITECODE|20</code></p>
+          <p class="note">For a subject link, use <code>subject|Arts|Government|Arts Government Group|https://chat.whatsapp.com/INVITECODE|30</code></p>
+          <label for="bulkCommunityLinks">Bulk links</label>
+          <textarea id="bulkCommunityLinks" rows="9" style="width:100%;min-height:190px;padding:13px;border:1px solid var(--border);border-radius:12px;font:13px/1.6 ui-monospace,monospace" placeholder="department|Science||Science WhatsApp Class|https://chat.whatsapp.com/yourInviteCode|20&#10;department|Arts||Arts WhatsApp Class|https://chat.whatsapp.com/yourInviteCode|21&#10;department|Commercial||Commercial WhatsApp Class|https://chat.whatsapp.com/yourInviteCode|22"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-primary" id="publishBulkLinks" type="button">Publish all links</button>
+            <button class="btn btn-soft" id="clearBulkLinks" type="button">Clear</button>
+            <button class="btn btn-soft" id="refreshBulkLinks" type="button">Refresh published links</button>
+          </div>
+          <div id="bulkLinksStatus" class="status hidden" role="status" aria-live="polite"></div>
+          <div class="card-head" style="margin-top:25px"><div><h2>Published student links</h2><p class="subtext">These are currently visible to eligible students.</p></div></div>
+          <div id="bulkLinksList" class="list"><div class="empty">Select this page and refresh to load published links.</div></div>
+        </section>
+      </div>
+
+      <div class="admin-view" id="view-paid-class-link"><section class="card" id="paidClassRedirectSettings">
+        <div class="card-head"><div><h2>Open Mock post-submission redirect</h2><p class="subtext">Set the website candidates should visit after they successfully submit an Open Mock examination. You can change or disable this destination anytime without editing the Open Mock HTML.</p></div><span class="pill">Live setting</span></div>
+        <form id="paidClassRedirectForm">
+          <div class="field"><label for="paidClassRedirectUrl">Destination website URL</label><input id="paidClassRedirectUrl" type="url" inputmode="url" maxlength="1000" placeholder="https://your-paid-class-website.com" autocomplete="url"><p class="note">Use the full HTTPS address, including the page path if needed. Leave blank and save to turn off automatic redirection.</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="savePaidClassRedirect" type="submit">Save redirect URL</button><button class="btn btn-soft" id="reloadPaidClassRedirect" type="button">Reload saved URL</button></div>
+        </form>
+        <div id="paidClassRedirectMessage" class="status" role="status" aria-live="polite">Connect to load the saved redirect setting.</div>
+      </section></div>
+
+      <div class="admin-view" id="view-notifications">
+<section class="card">
+<div class="card-head"><div><h2>Publish a Student Notification</h2><p class="subtext">Send important updates to all students or one department.</p></div></div>
+<div class="field-grid">
+<div class="field"><label for="jtaNoticeTitle">Notification title</label><input id="jtaNoticeTitle" maxlength="140" placeholder="e.g. Chemistry class starts at 8 PM"></div>
+<div class="field"><label for="jtaNoticeCategory">Category</label><select id="jtaNoticeCategory"><option value="announcement">General announcement</option><option value="class">Class reminder</option><option value="material">New study material</option><option value="exam">Mock examination</option><option value="result">Results published</option><option value="subscription">Subscription reminder</option><option value="general">General update</option></select></div>
+<div class="field"><label for="jtaNoticeAudience">Send to</label><select id="jtaNoticeAudience"><option value="all">All departments</option><option value="department">One department</option></select></div>
+<div class="field" id="jtaNoticeDepartmentWrap"><label for="jtaNoticeDepartment">Department</label><select id="jtaNoticeDepartment"><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commercial">Commercial</option></select></div>
+<div class="field full"><label for="jtaNoticeBody">Message</label><textarea id="jtaNoticeBody" maxlength="5000" rows="5" placeholder="Write the information students need to know..."></textarea></div>
+<div class="field"><label for="jtaNoticeExpiry">Optional expiry date/time</label><input id="jtaNoticeExpiry" type="datetime-local"></div>
+</div>
+<button class="btn btn-primary" id="jtaPublishNotification" type="button">Publish Notification</button>
+<div id="jtaNotificationAdminStatus" class="status" role="status" aria-live="polite">Notifications will appear in the Student Portal Notification Centre.</div>
+</section>
+<section class="card"><div class="card-head"><div><h2>Published Notifications</h2><p class="subtext">Review or remove notices already published.</p></div><button class="btn btn-soft" id="jtaReloadNotifications" type="button">↻ Refresh</button></div><div id="jtaAdminNotificationList" class="list"></div></section>
+</div>
+<div class="admin-view" id="view-session"><section class="card admin-session">
+        <div><h2>Administrator session</h2><p>Your secret stays in this page's temporary memory and is not saved to local storage.</p></div>
+        <button class="btn btn-soft" id="logoutButton" type="button">Disconnect and clear secret</button>
+      </section></div>
+      </div></div>
+    </section>
+  </main>
+  <footer>Justified Tutor's Academy · Student Management System · Build 2026-11-30-TG-BULK-V2</footer>
+<script>
+(() => {
+  "use strict";
+  const API = "https://jta-student-backend.justifiedtutorsacademy.workers.dev";
+  let adminSecret = "";
+  const ADMIN_SESSION_KEY = "jta_exam_admin_key";
+  const ADMIN_IDLE_LIMIT = 10 * 60 * 1000;
+  const ADMIN_LAST_ACTIVITY_KEY = ADMIN_SESSION_KEY + "_last_activity";
+  function saveAdminSession(secret) {
+    try { sessionStorage.setItem(ADMIN_SESSION_KEY, secret); sessionStorage.setItem(ADMIN_LAST_ACTIVITY_KEY, String(Date.now())); } catch (_) {}
+  }
+  function readAdminSession() {
+    try {
+      const secret=sessionStorage.getItem(ADMIN_SESSION_KEY)||"";
+      const last=Number(sessionStorage.getItem(ADMIN_LAST_ACTIVITY_KEY)||0);
+      if(!secret || !last || Date.now()-last>=ADMIN_IDLE_LIMIT) { clearAdminSession(); return ""; }
+      return secret;
+    } catch (_) { return ""; }
+  }
+  function touchAdminSession() {
+    if(!adminSecret) return;
+    try { sessionStorage.setItem(ADMIN_LAST_ACTIVITY_KEY,String(Date.now())); } catch (_) {}
+  }
+  function clearAdminSession() {
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); sessionStorage.removeItem(ADMIN_LAST_ACTIVITY_KEY); } catch (_) {}
+  }
+  let applicationBusy = false;
+  let directoryBusy = false;
+  let currentApplications = [];
+  let coachBusy = false;
+  let cachedCoaches = [];
+  let cachedStudents = [];
+  let assignmentBusy = false;
+  const $ = id => document.getElementById(id);
+  ["pointerdown","keydown","touchstart","click"].forEach(type=>window.addEventListener(type,touchAdminSession,{passive:true}));
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && adminSecret) { const saved=readAdminSession(); if(!saved) disconnect("Your administrator session expired after 10 minutes of inactivity."); } });
+  setInterval(()=>{ if(adminSecret && !readAdminSession()) disconnect("Your administrator session expired after 10 minutes of inactivity."); },15000);
+
+
+  function parseBulkCommunityLine(line, lineNumber) {
+    const parts = line.split("|").map(x => x.trim());
+    if (parts.length !== 6) throw new Error("Line " + lineNumber + ": expected 6 fields separated by |.");
+    const [scope, department, subject, title, inviteUrl, sortOrderRaw] = parts;
+    const normalizedScope = scope.toLowerCase();
+    if (!["general","department","subject"].includes(normalizedScope)) throw new Error("Line " + lineNumber + ": scope must be general, department or subject.");
+    if (normalizedScope !== "general" && !["Science","Arts","Commercial"].includes(department)) throw new Error("Line " + lineNumber + ": department must be Science, Arts or Commercial.");
+    if (normalizedScope === "subject" && !subject) throw new Error("Line " + lineNumber + ": subject is required for subject links.");
+    if (!title) throw new Error("Line " + lineNumber + ": title is required.");
+    let parsed;
+    try { parsed = new URL(inviteUrl); } catch (_) { throw new Error("Line " + lineNumber + ": enter a valid WhatsApp invite URL."); }
+    if (parsed.protocol !== "https:" || !["chat.whatsapp.com","whatsapp.com"].includes(parsed.hostname.toLowerCase())) throw new Error("Line " + lineNumber + ": use a WhatsApp HTTPS invite URL.");
+    const sortOrder = sortOrderRaw ? Number(sortOrderRaw) : 100;
+    if (!Number.isFinite(sortOrder)) throw new Error("Line " + lineNumber + ": display order must be a number.");
+    return { platform:"whatsapp", scope:normalizedScope, department:normalizedScope==="general"?"":department, subject:normalizedScope==="subject"?subject:"", title, inviteUrl, sortOrder };
+  }
+  async function loadBulkCommunityLinks() {
+    const data = await apiRequest("/api/admin/community-groups");
+    const list = $("bulkLinksList"); list.replaceChildren();
+    const rows = (data.groups || []).filter(g => g.platform === "whatsapp");
+    if (!rows.length) {
+      const empty=document.createElement("div"); empty.className="empty"; empty.textContent="No WhatsApp links have been published yet."; list.append(empty); return;
+    }
+    rows.forEach(g => {
+      const card=document.createElement("article"); card.className="item";
+      addText(card,"h3",g.title);
+      addText(card,"p",(g.scope==="general"?"General":g.department+(g.scope==="subject"?" · "+g.subject:""))+" · "+(g.is_active?"Published":"Inactive"));
+      const url=document.createElement("p"); url.textContent=g.invite_url; card.append(url);
+      const remove=document.createElement("button"); remove.type="button"; remove.className="btn btn-danger"; remove.textContent="Remove link";
+      remove.addEventListener("click",async()=>{
+        if(!confirm("Remove this published link from the student portal?")) return;
+        remove.disabled=true;
+        try { await apiRequest("/api/admin/community-groups/"+encodeURIComponent(g.id),{method:"DELETE"}); await loadBulkCommunityLinks(); tgmShow("bulkLinksStatus","Link removed from the student portal.","success"); }
+        catch(e){tgmShow("bulkLinksStatus",e.message,"error");remove.disabled=false;}
+      });
+      card.append(remove); list.append(card);
+    });
+  }
+  $("publishBulkLinks").addEventListener("click",async()=>{
+    const button=$("publishBulkLinks"); const raw=$("bulkCommunityLinks").value;
+    const lines=raw.split(/\r?\n/).map((x,i)=>({line:x.trim(),number:i+1})).filter(x=>x.line && !x.line.startsWith("#"));
+    if(!lines.length){tgmShow("bulkLinksStatus","Paste at least one link first.","error");return;}
+    button.disabled=true; let success=0; const failures=[];
+    try {
+      for (const entry of lines) {
+        try {
+          const payload=parseBulkCommunityLine(entry.line,entry.number);
+          await apiRequest("/api/admin/community-groups",{method:"POST",body:JSON.stringify(payload)});
+          success++;
+        } catch(e) { failures.push(e.message); }
+      }
+      const message=success+" of "+lines.length+" link(s) published."+(failures.length?"\nNot published:\n"+failures.join("\n"):"");
+      tgmShow("bulkLinksStatus",message,failures.length?"error":"success");
+      if(success) await loadBulkCommunityLinks();
+    } catch(e) { tgmShow("bulkLinksStatus",e.message,"error"); }
+    finally { button.disabled=false; }
+  });
+  $("clearBulkLinks").addEventListener("click",()=>{$("bulkCommunityLinks").value="";$("bulkLinksStatus").classList.add("hidden");});
+  $("refreshBulkLinks").addEventListener("click",()=>loadBulkCommunityLinks().catch(e=>tgmShow("bulkLinksStatus",e.message,"error")));
+  document.querySelectorAll('.admin-nav [data-admin-view="bulk-links"]').forEach(button=>button.addEventListener("click",()=>loadBulkCommunityLinks().catch(e=>tgmShow("bulkLinksStatus",e.message,"error"))));
+
+  async function loadPaidClassRedirect() {
+    const message = $("paidClassRedirectMessage");
+    if (!adminSecret) return;
+    showMessage(message, "Loading saved redirect URL…");
+    try {
+      const data = await apiRequest("/api/admin/settings/paid-class-redirect");
+      $("paidClassRedirectUrl").value = data.redirectUrl || "";
+      showMessage(message, data.redirectUrl ? "Saved destination loaded. Students will be redirected here after successful submission." : "No destination is saved yet. Add a URL and save to enable automatic redirection.");
+    } catch (error) {
+      showMessage(message, "Could not load redirect setting: " + error.message, "error");
+    }
+  }
+  $("paidClassRedirectForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const input = $("paidClassRedirectUrl");
+    const value = input.value.trim();
+    if (value) {
+      try { const parsed = new URL(value); if (parsed.protocol !== "https:") throw new Error(); }
+      catch { showMessage($("paidClassRedirectMessage"), "Enter a valid HTTPS website URL.", "error"); return; }
+    }
+    const button = $("savePaidClassRedirect"); button.disabled = true;
+    try {
+      const data = await apiRequest("/api/admin/settings/paid-class-redirect", { method: "PUT", body: JSON.stringify({ redirectUrl: value }) });
+      input.value = data.redirectUrl || "";
+      showMessage($("paidClassRedirectMessage"), data.message || "Redirect setting saved.", "success");
+    } catch (error) {
+      showMessage($("paidClassRedirectMessage"), "Could not save redirect setting: " + error.message, "error");
+    } finally { button.disabled = false; }
+  });
+  $("reloadPaidClassRedirect").addEventListener("click", loadPaidClassRedirect);
+
+  async function loadJtaAdminNotifications() {
+    const list=$("jtaAdminNotificationList"); if(!list)return;
+    list.replaceChildren();
+    try {
+      const data=await apiRequest("/api/admin/notifications");
+      const rows=data.notifications||[];
+      if(!rows.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No notifications have been published yet.";list.append(empty);return;}
+      rows.forEach(n=>{
+        const card=document.createElement("article");card.className="item";
+        const h=document.createElement("h3");h.textContent=n.title;
+        const p=document.createElement("p");p.textContent=n.body;
+        const meta=document.createElement("p");meta.textContent=(n.category||"announcement")+" · "+(n.audience==="all"?"All departments":n.department)+" · "+(n.created_at||"");
+        const del=document.createElement("button");del.type="button";del.className="btn btn-danger";del.textContent="Delete notification";
+        del.addEventListener("click",async()=>{if(!confirm("Delete this notification for students?"))return;del.disabled=true;try{await apiRequest("/api/admin/notifications/"+encodeURIComponent(n.id),{method:"DELETE"});await loadJtaAdminNotifications();}catch(e){del.disabled=false;showMessage($("jtaNotificationAdminStatus"),e.message,"error");}});
+        card.append(h,meta,p,del);list.append(card);
+      });
+    } catch(error) { showMessage($("jtaNotificationAdminStatus"),"Could not load notifications: "+error.message,"error"); }
+  }
+  $("jtaNoticeAudience").addEventListener("change",()=>{$("jtaNoticeDepartmentWrap").classList.toggle("hidden",$("jtaNoticeAudience").value!=="department");});
+  $("jtaPublishNotification").addEventListener("click",async()=>{
+    const button=$("jtaPublishNotification");
+    const payload={title:$("jtaNoticeTitle").value.trim(),body:$("jtaNoticeBody").value.trim(),category:$("jtaNoticeCategory").value,audience:$("jtaNoticeAudience").value,department:$("jtaNoticeDepartment").value,expiresAt:$("jtaNoticeExpiry").value?new Date($("jtaNoticeExpiry").value).toISOString().slice(0,19).replace("T"," "):""};
+    if(!payload.title||!payload.body){showMessage($("jtaNotificationAdminStatus"),"Enter both a title and message.","error");return;}
+    button.disabled=true;button.textContent="Publishing...";
+    try{const result=await apiRequest("/api/admin/notifications",{method:"POST",body:JSON.stringify(payload)});showMessage($("jtaNotificationAdminStatus"),result.message||"Notification published.","success");$("jtaNoticeTitle").value="";$("jtaNoticeBody").value="";$("jtaNoticeExpiry").value="";await loadJtaAdminNotifications();}
+    catch(error){showMessage($("jtaNotificationAdminStatus"),"Could not publish: "+error.message,"error");}
+    finally{button.disabled=false;button.textContent="Publish Notification";}
+  });
+  $("jtaReloadNotifications").addEventListener("click",loadJtaAdminNotifications);
+
+  function setAdminView(name){document.querySelectorAll('.admin-view').forEach(v=>v.classList.toggle('active',v.id===(name==='home'?'adminHome':'view-'+name)));document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.classList.toggle('active',b.dataset.adminView===name));$('studentApplications').classList.toggle('active',name==='applications');$('studentDirectoryCard').classList.toggle('active',name==='student-directory');$('coachManagement').classList.toggle('active',name==='coaches');$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.addEventListener('click',()=>{setAdminView(b.dataset.adminView);if(b.dataset.adminView==='paid-class-link')loadPaidClassRedirect();if(b.dataset.adminView==='notifications')loadJtaAdminNotifications();}));
+  $('adminMenuOpen').addEventListener('click',()=>{$('adminSidebar').classList.add('open');$('adminDrawerShade').classList.add('show')});$('adminMenuClose').addEventListener('click',()=>{$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show')});$('adminDrawerShade').addEventListener('click',()=>{$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show')});
+
+ 
+  function showMessage(element, message, type = "") {
+    element.textContent = message;
+    element.className = "status" + (type ? " " + type : "");
+    element.classList.remove("hidden");
+  }
+  async function apiRequest(path, options = {}) {
+    const headers = { "X-Admin-Key": adminSecret, ...(options.body ? { "Content-Type": "application/json" } : {}) };
+    const response = await fetch(API + path, { ...options, headers: { ...headers, ...(options.headers || {}) } });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Request failed (" + response.status + ").");
+    return result;
+  }
+  function addText(parent, tag, value, className = "") {
+    const element = document.createElement(tag);
+    element.textContent = value == null ? "" : String(value);
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+  }
+  const JTA_PLAN_OPTIONS = ["Standard","Premium","Premium Pro","Ultimate","Ultimate Pro Max","Diamond Pro Max"];
+  function field(label, type, value) { const wrap=document.createElement("label"); wrap.style.cssText="display:block;margin:8px 0;font-size:12px;font-weight:700"; wrap.textContent=label; const el=document.createElement(type==="select"?"select":"input"); el.style.cssText="display:block;width:100%;padding:10px;border:1px solid #d8deeb;border-radius:8px;margin-top:4px"; if(type!=="select") el.type=type; wrap.appendChild(el); return {wrap,el}; }
+  function makeApplicationCard(application) {
+    const card = document.createElement("details"); card.className = "application-row";
+    const summary = document.createElement("summary");
+    const primary = document.createElement("span"); primary.className = "student-primary";
+    addText(primary, "strong", application.full_name || "Unnamed student");
+    addText(primary, "small", (application.student_code || "No JTA code") + " · " + (application.department || "Department not set"));
+    const statusPill = document.createElement("span"); statusPill.className = "student-status";
+    statusPill.textContent = String(application.status || $("statusFilter").value).toUpperCase();
+    summary.append(primary, statusPill); card.appendChild(summary);
+    const body = document.createElement("div"); body.className = "application-details";
+    addText(body, "p", "Email: " + (application.email || "Not provided"));
+    addText(body, "p", "Phone: " + (application.phone || "Not provided"));
+    addText(body, "p", "Parent/Guardian: " + (application.parent_phone || "Not provided"));
+    addText(body, "p", "Data phone: " + (application.data_phone || "Not provided"));
+    addText(body, "p", "Network: " + (application.network || "Not provided"));
+    addText(body, "p", "Department: " + (application.department || "Not provided"));
+    addText(body, "p", "Application ID: " + (application.id || "Not provided"));
+    if (application.subscription_plan) addText(body, "p", "Plan: " + application.subscription_plan + " · Expires: " + (application.subscription_expiry || "—"));
+    const actions=document.createElement("div"); actions.className="item-actions";
+    if ($("statusFilter").value === "pending") {
+      const plan=field("Assign subscription plan","select"); plan.el.required=true; plan.el.add(new Option("Choose plan…","")); JTA_PLAN_OPTIONS.forEach(x=>plan.el.add(new Option(x,x)));
+      const amount=field("Amount paid (₦)","number",0); amount.el.min="0"; amount.el.step="0.01"; amount.el.value="0";
+      const paydate=field("Payment date","date"); paydate.el.value=new Date().toISOString().slice(0,10);
+      const start=field("Access start date","date"); start.el.value=new Date().toISOString().slice(0,10);
+      body.append(plan.wrap,amount.wrap,paydate.wrap,start.wrap);
+      const approve=document.createElement("button"); approve.type="button"; approve.className="btn btn-success"; approve.textContent="Approve with selected plan";
+      const reject=document.createElement("button"); reject.type="button"; reject.className="btn btn-danger"; reject.textContent="Reject";
+      approve.addEventListener("click",()=>reviewApplication(application.id,"approved",approve,reject,{plan:plan.el.value,amountPaid:amount.el.value,paymentDate:paydate.el.value,startDate:start.el.value}));
+      reject.addEventListener("click",()=>reviewApplication(application.id,"rejected",approve,reject)); actions.append(approve,reject);
+    } else if ($("statusFilter").value === "rejected") {
+      const reactivate=document.createElement("button"); reactivate.type="button"; reactivate.className="btn btn-success"; reactivate.textContent="Reactivate → Pending";
+      reactivate.addEventListener("click",async()=>{
+        if(!confirm("Reactivate this rejected record and return it to Pending applications?")) return;
+        reactivate.disabled=true;
+        try {
+          await apiRequest("/api/admin/applications/reactivate",{method:"POST",body:JSON.stringify({applicationId:application.id})});
+          showMessage($("listMessage"),"Student record reactivated and moved to Pending applications.","success");
+          await refreshSummary(); await loadApplications();
+        } catch(error) { alert("Could not reactivate record: "+error.message); reactivate.disabled=false; }
+      });
+      const remove=document.createElement("button"); remove.type="button"; remove.className="btn btn-danger"; remove.textContent="Delete rejected record permanently";
+      remove.addEventListener("click",async()=>{
+        if(!confirm("Permanently delete this rejected student record? This cannot be undone.")) return;
+        remove.disabled=true;
+        try {
+          await apiRequest("/api/admin/applications/delete",{method:"POST",body:JSON.stringify({applicationId:application.id})});
+          showMessage($("listMessage"),"Rejected student record permanently deleted.","success");
+          await refreshSummary(); await loadApplications();
+        } catch(error) { alert("Could not delete record: "+error.message); remove.disabled=false; }
+      });
+      actions.append(reactivate,remove);
+    } else if ($("statusFilter").value === "approved") {
+      const plan=field("Renew / change plan","select"); JTA_PLAN_OPTIONS.forEach(x=>plan.el.add(new Option(x,x))); plan.el.value=application.subscription_plan||"Standard";
+      const amount=field("Amount paid (₦)","number"); amount.el.min="0"; amount.el.step="0.01"; amount.el.value="0";
+      const paydate=field("Payment date","date"); paydate.el.value=new Date().toISOString().slice(0,10);
+      const start=field("New access start date","date"); start.el.value=new Date().toISOString().slice(0,10);
+      body.append(plan.wrap,amount.wrap,paydate.wrap,start.wrap);
+      const renew=document.createElement("button"); renew.type="button"; renew.className="btn btn-primary"; renew.textContent="Save renewal / plan change";
+      renew.addEventListener("click",async()=>{renew.disabled=true;try{await apiRequest("/api/admin/subscription",{method:"POST",body:JSON.stringify({studentCode:application.student_code,plan:plan.el.value,amountPaid:amount.el.value,paymentDate:paydate.el.value,startDate:start.el.value})});showMessage($("listMessage"),"Subscription updated successfully.","success");await loadApplications();}catch(e){alert(e.message);renew.disabled=false;}}); actions.append(renew);
+    }
+    if(actions.childNodes.length) body.appendChild(actions);
+    card.appendChild(body);
+    return card;
+  }
+  function renderApplicationList() {
+    const query = ($("studentSearch")?.value || "").trim().toLowerCase();
+    const filtered = currentApplications.filter(application => {
+      const haystack = [
+        application.full_name, application.student_code, application.email,
+        application.phone, application.parent_phone, application.data_phone,
+        application.department, application.network, application.id
+      ].filter(Boolean).join(" ").toLowerCase();
+      return !query || haystack.includes(query);
+    });
+    $("applications").replaceChildren();
+    filtered.forEach(application => $("applications").appendChild(makeApplicationCard(application)));
+    if (!currentApplications.length) {
+      showMessage($("listMessage"), "No " + $("statusFilter").value + " applications found.");
+    } else if (!filtered.length) {
+      showMessage($("listMessage"), "No students match “" + query + "”. Try another name, JTA code or phone number.");
+    } else {
+      showMessage($("listMessage"), filtered.length + " of " + currentApplications.length + " " + $("statusFilter").value + " student(s) shown.", "success");
+    }
+  }
+  function directoryField(parent, label, value) {
+    const wrap=document.createElement("div"); wrap.className="directory-field";
+    addText(wrap,"small",label); addText(wrap,"strong",value==null||value===""?"Not provided":String(value)); parent.appendChild(wrap);
+  }
+  function makeDirectoryProfile(student) {
+    const card=document.createElement("article"); card.className="directory-profile";
+    const photoData=typeof student.photo_data==="string"?student.photo_data:"";
+    if(photoData && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(photoData)) {
+      const img=document.createElement("img"); img.className="directory-photo"; img.alt="Registration photograph of "+(student.full_name||"student"); img.loading="lazy"; img.src=photoData; card.appendChild(img);
+    } else if(photoData && /^[A-Za-z0-9+/=\r\n]+$/.test(photoData)) {
+      const img=document.createElement("img"); img.className="directory-photo"; img.alt="Registration photograph of "+(student.full_name||"student"); img.loading="lazy"; img.src="data:image/jpeg;base64,"+photoData; card.appendChild(img);
+    } else {
+      const placeholder=document.createElement("div"); placeholder.className="directory-photo-placeholder"; placeholder.textContent=(student.full_name||"JTA").trim().slice(0,1).toUpperCase(); card.appendChild(placeholder);
+    }
+    const content=document.createElement("div");
+    addText(content,"h3",student.full_name||"Unnamed student");
+    addText(content,"div",(student.student_code||"No JTA code")+" · "+(student.department||"No department"),"directory-code");
+    const status=document.createElement("span"); status.className="student-status"; status.textContent=String(student.status||"unknown").toUpperCase(); status.style.display="inline-block"; status.style.marginTop="7px"; content.appendChild(status);
+    const fields=document.createElement("div"); fields.className="directory-fields";
+    directoryField(fields,"Student phone",student.phone);
+    directoryField(fields,"Parent / guardian phone",student.parent_phone);
+    directoryField(fields,"Data phone number",student.data_phone);
+    directoryField(fields,"Mobile network",student.network);
+    directoryField(fields,"Email address",student.email);
+    directoryField(fields,"Department",student.department);
+    directoryField(fields,"Registered",student.created_at);
+    directoryField(fields,"Reviewed",student.reviewed_at);
+    directoryField(fields,"Subscription plan",student.subscription_plan);
+    directoryField(fields,"Amount paid",student.amount_paid==null?"Not recorded":student.amount_paid);
+    directoryField(fields,"Subscription expiry",student.subscription_expiry);
+    directoryField(fields,"Access status",student.access_status);
+    content.appendChild(fields); card.appendChild(content); return card;
+  }
+  async function searchStudentDirectory(event) {
+    if(event) event.preventDefault();
+    if(directoryBusy)return;
+    const query=$("studentDirectoryQuery").value.trim();
+    if(query.length<2){showMessage($("studentDirectoryMessage"),"Enter at least 2 characters to search.","error");return;}
+    directoryBusy=true; $("studentDirectorySearchButton").disabled=true; $("studentDirectoryResults").replaceChildren();
+    showMessage($("studentDirectoryMessage"),"Searching student records…");
+    try {
+      const result=await apiRequest("/api/admin/student-directory?q="+encodeURIComponent(query));
+      const students=Array.isArray(result.students)?result.students:[];
+      if(!students.length){showMessage($("studentDirectoryMessage"),"No student records matched that search.");return;}
+      students.forEach(student=>$("studentDirectoryResults").appendChild(makeDirectoryProfile(student)));
+      showMessage($("studentDirectoryMessage"),students.length+" matching student record(s) found."+(result.hasMore?" Showing the first 50; refine your search for more.":""),"success");
+    } catch(error) {
+      showMessage($("studentDirectoryMessage"),"Could not search student records: "+error.message,"error");
+      if(/unauthorized|admin access denied/i.test(error.message))disconnect("Your administrator session was rejected. Please sign in again.");
+    } finally {directoryBusy=false;$("studentDirectorySearchButton").disabled=false;}
+  }
+
+  async function loadApplications() {
+    if (!adminSecret || applicationBusy) return;
+    applicationBusy = true; $("refreshButton").disabled = true; $("applications").replaceChildren();
+    showMessage($("listMessage"), "Loading applications…");
+    try {
+      const status = $("statusFilter").value;
+      const result = await apiRequest("/api/admin/applications?status=" + encodeURIComponent(status));
+      currentApplications = Array.isArray(result.applications) ? result.applications : [];
+      renderApplicationList();
+    } catch (error) {
+      currentApplications = [];
+      showMessage($("listMessage"), error.message, "error");
+      if (/unauthorized|admin access denied/i.test(error.message)) disconnect("Your administrator session was rejected. Please sign in again.");
+    } finally { applicationBusy = false; $("refreshButton").disabled = false; }
+  }
+  async function reviewApplication(id, decision, approve, reject, subscription = {}) {
+    const action = decision === "approved" ? "approve" : "reject";
+    if (!confirm("Are you sure you want to " + action + " this application?")) return;
+    approve.disabled = true; reject.disabled = true;
+    try {
+      await apiRequest("/api/admin/review", { method: "POST", body: JSON.stringify({ applicationId: id, decision, ...subscription }) });
+      showMessage($("listMessage"), "Application " + decision + " successfully.", "success");
+      await refreshSummary(); await loadApplications();
+    } catch (error) { alert("Could not update application: " + error.message); approve.disabled = false; reject.disabled = false; }
+  }
+  function makeCoachCard(coach) {
+    const card = document.createElement("article"); card.className = "item";
+    addText(card, "h3", coach.full_name || "Unnamed coach");
+    addText(card, "p", "Email: " + (coach.email || "Not provided"));
+    addText(card, "p", "Phone: " + (application.phone || "Not provided"));
+    addText(card, "p", "Parent/Guardian: " + (application.parent_phone || "Not provided"));
+    addText(card, "p", "Data phone: " + (application.data_phone || "Not provided"));
+    addText(card, "p", "Network: " + (application.network || "Not provided"));
+    addText(card, "p", "Department: " + (application.department || "Not provided"));
+    addText(card, "p", "Status: " + (application.status || "Unknown"));
+    addText(card, "p", "Application ID: " + (application.id || "Not provided"));
+    if ($("statusFilter").value === "pending") {
+      const actions = document.createElement("div"); actions.className = "item-actions";
+      const approve = document.createElement("button"); approve.type = "button"; approve.className = "btn btn-success"; approve.textContent = "Approve";
+      const reject = document.createElement("button"); reject.type = "button"; reject.className = "btn btn-danger"; reject.textContent = "Reject";
+      approve.addEventListener("click", () => reviewApplication(application.id, "approved", approve, reject));
+      reject.addEventListener("click", () => reviewApplication(application.id, "rejected", approve, reject));
+      actions.append(approve, reject); card.appendChild(actions);
+    }
+    return card;
+  }
+  async function loadApplications() {
+    if (!adminSecret || applicationBusy) return;
+    applicationBusy = true; $("refreshButton").disabled = true; $("applications").replaceChildren();
+    showMessage($("listMessage"), "Loading applications…");
+    try {
+      const status = $("statusFilter").value;
+      const result = await apiRequest("/api/admin/applications?status=" + encodeURIComponent(status));
+      const applications = Array.isArray(result.applications) ? result.applications : [];
+      if (!applications.length) {
+        showMessage($("listMessage"), "No " + status + " applications found.");
+      } else {
+        showMessage($("listMessage"), applications.length + " " + status + " application(s) found.", "success");
+        applications.forEach(application => $("applications").appendChild(makeApplicationCard(application)));
+      }
+    } catch (error) {
+      showMessage($("listMessage"), error.message, "error");
+      if (/unauthorized|admin access denied/i.test(error.message)) disconnect("Your administrator session was rejected. Please sign in again.");
+    } finally { applicationBusy = false; $("refreshButton").disabled = false; }
+  }
+  async function reviewApplication(id, decision, approve, reject, subscription = {}) {
+    const action = decision === "approved" ? "approve" : "reject";
+    if (!confirm("Are you sure you want to " + action + " this application?")) return;
+    approve.disabled = true; reject.disabled = true;
+    try {
+      await apiRequest("/api/admin/review", { method: "POST", body: JSON.stringify({ applicationId: id, decision, ...subscription }) });
+      showMessage($("listMessage"), "Application " + decision + " successfully.", "success");
+      await refreshSummary(); await loadApplications();
+    } catch (error) { alert("Could not update application: " + error.message); approve.disabled = false; reject.disabled = false; }
+  }
+  function makeCoachCard(coach) {
+    const card = document.createElement("article"); card.className = "item";
+    addText(card, "h3", coach.full_name || "Unnamed coach");
+    addText(card, "p", "Email: " + (coach.email || "Not provided"));
+    addText(card, "p", "Phone: " + (coach.phone || "Not provided"));
+    addText(card, "p", "Status: " + (coach.status || "Unknown"));
+    if (coach.created_at) addText(card, "p", "Created: " + coach.created_at);
+    const actions = document.createElement("div"); actions.className = "item-actions";
+    const button = document.createElement("button"); button.type = "button";
+    const active = coach.status === "active";
+    button.className = "btn " + (active ? "btn-danger" : "btn-success");
+    button.textContent = active ? "Suspend coach" : "Reactivate coach";
+    button.addEventListener("click", () => changeCoachStatus(coach, active ? "inactive" : "active", button));
+    actions.appendChild(button); card.appendChild(actions);
+    return card;
+  }
+  async function changeCoachStatus(coach, status, button) {
+    const verb = status === "inactive" ? "suspend" : "reactivate";
+    if (!confirm("Are you sure you want to " + verb + " " + (coach.full_name || "this coach") + "?")) return;
+    button.disabled = true;
+    try {
+      await apiRequest("/api/admin/coach-status", { method: "POST", body: JSON.stringify({ coachId: coach.id, status }) });
+      showMessage($("coachesMessage"), "Coach " + (status === "active" ? "reactivated" : "suspended") + " successfully.", "success");
+      await loadCoaches();
+      await loadAssignments();
+    } catch (error) {
+      alert("Could not " + verb + " coach: " + error.message);
+      button.disabled = false;
+    }
+  }
+  function fillSelect(select, items, placeholder, getValue, getLabel) {
+    select.replaceChildren();
+    const first = document.createElement("option"); first.value = ""; first.textContent = placeholder; select.appendChild(first);
+    items.forEach(item => {
+      const option = document.createElement("option");
+      option.value = getValue(item); option.textContent = getLabel(item); select.appendChild(option);
+    });
+  }
+  function refreshAssignmentSelects() {
+    const activeCoaches = cachedCoaches.filter(c => c.status === "active");
+    fillSelect($("assignmentCoach"), activeCoaches, "Choose an active coach", c => c.id, c => c.full_name + " — " + c.email);
+    fillSelect($("assignmentStudent"), cachedStudents, "Choose an approved student", s => s.id, s => (s.student_code || "No JTA code") + " — " + s.full_name);
+  }
+  function makeAssignmentCard(student) {
+    const card = document.createElement("article"); card.className = "item";
+    addText(card, "h3", student.full_name || "Unnamed student");
+    addText(card, "p", "JTA Code: " + (student.student_code || "Not assigned"), "code");
+    addText(card, "p", "Email: " + (student.email || "Not provided"));
+    addText(card, "p", "Department: " + (student.department || "Not provided"));
+    const currentCoach = cachedCoaches.find(c => c.id === student.coach_id);
+    addText(card, "p", "Current coach: " + (currentCoach ? currentCoach.full_name : (student.coach_id ? "Coach account unavailable" : "Unassigned")));
+    if (student.coach_id) {
+      const actions = document.createElement("div"); actions.className = "item-actions";
+      const endButton = document.createElement("button"); endButton.type = "button"; endButton.className = "btn btn-danger"; endButton.textContent = "End assignment";
+      endButton.addEventListener("click", async () => {
+        if (!confirm("End the current coach assignment for " + student.full_name + "? Their historical records will be preserved.")) return;
+        endButton.disabled = true;
+        try {
+          await apiRequest("/api/admin/end-assignment", { method: "POST", body: JSON.stringify({ studentId: student.id }) });
+          showMessage($("assignmentMessage"), "Assignment ended. Student history was preserved.", "success");
+          await loadAssignments();
+        } catch (error) { alert("Could not end assignment: " + error.message); endButton.disabled = false; }
+      });
+      actions.appendChild(endButton); card.appendChild(actions);
+    }
+    return card;
+  }
+  async function loadAssignments() {
+    if (!adminSecret || assignmentBusy) return;
+    assignmentBusy = true; $("refreshAssignmentsButton").disabled = true; $("assignments").replaceChildren();
+    showMessage($("assignmentMessage"), "Loading approved students and assignments…");
+    try {
+      const result = await apiRequest("/api/admin/assignable-students");
+      cachedStudents = Array.isArray(result.students) ? result.students : [];
+      refreshAssignmentSelects();
+      if (!cachedStudents.length) showMessage($("assignmentMessage"), "No approved students are available for assignment yet.");
+      else {
+        showMessage($("assignmentMessage"), cachedStudents.length + " approved student(s) found.", "success");
+        cachedStudents.forEach(student => $("assignments").appendChild(makeAssignmentCard(student)));
+      }
+    } catch (error) {
+      showMessage($("assignmentMessage"), "Could not load assignments: " + error.message, "error");
+    } finally { assignmentBusy = false; $("refreshAssignmentsButton").disabled = false; }
+  }
+  async function loadCoaches() {
+    if (!adminSecret || coachBusy) return;
+    coachBusy = true; $("refreshCoachesButton").disabled = true; $("coaches").replaceChildren();
+    showMessage($("coachesMessage"), "Loading registered coaches…");
+    try {
+      const result = await apiRequest("/api/admin/coaches");
+      const coaches = Array.isArray(result.coaches) ? result.coaches : [];
+      cachedCoaches = coaches;
+      refreshAssignmentSelects();
+      $("coachCount").textContent = String(coaches.length);
+      if (!coaches.length) showMessage($("coachesMessage"), "No coaches have been created yet.");
+      else {
+        showMessage($("coachesMessage"), coaches.length + " coach account(s) found.", "success");
+        coaches.forEach(coach => $("coaches").appendChild(makeCoachCard(coach)));
+      }
+    } catch (error) {
+      showMessage($("coachesMessage"), "Could not load coaches: " + error.message, "error");
+      $("coachCount").textContent = "—";
+    } finally { coachBusy = false; $("refreshCoachesButton").disabled = false; }
+  }
+  async function refreshSummary() {
+    if (!adminSecret) return;
+    const statuses = ["pending", "approved", "rejected"];
+    await Promise.all(statuses.map(async status => {
+      const target = status === "pending" ? "pendingCount" : status === "approved" ? "approvedCount" : "rejectedCount";
+      try {
+        const result = await apiRequest("/api/admin/applications?status=" + status);
+        const count = Array.isArray(result.applications) ? result.applications.length : 0;
+        $(target).textContent = String(count);
+        const listTarget = status + "ListCount";
+        if ($(listTarget)) $(listTarget).textContent = String(count);
+      } catch (_) { $(target).textContent = "—"; const listTarget = status + "ListCount"; if ($(listTarget)) $(listTarget).textContent = "—"; }
+    }));
+  }
+  function disconnect(message = "You have disconnected.") {
+    clearAdminSession();
+    adminSecret = ""; cachedCoaches = []; cachedStudents = []; $("adminKey").value = ""; $("applications").replaceChildren(); $("coaches").replaceChildren(); $("assignments").replaceChildren();
+    $("dashboard").classList.add("hidden"); $("loginPanel").classList.remove("hidden");
+    $("listMessage").className = "status hidden"; $("coachesMessage").className = "status hidden"; $("assignmentMessage").className = "status hidden";
+    showMessage($("loginMessage"), message, "success");
+    ["pendingCount", "approvedCount", "rejectedCount", "coachCount"].forEach(id => $(id).textContent = "—");
+  }
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const candidate = $("adminKey").value.trim();
+    if (!candidate) { showMessage($("loginMessage"), "Enter your administrator secret.", "error"); return; }
+    adminSecret = candidate; $("loginButton").disabled = true; $("loginMessage").classList.add("hidden");
+    try {
+      await apiRequest("/api/admin/applications?status=pending");
+      saveAdminSession(adminSecret);
+      $("loginPanel").classList.add("hidden"); $("dashboard").classList.remove("hidden"); $("statusFilter").value = "pending";
+      await Promise.all([loadApplications(), loadCoaches(), refreshSummary()]);
+      await loadAssignments();
+    } catch (error) {
+      clearAdminSession();
+      adminSecret = ""; $("adminKey").value = "";
+      showMessage($("loginMessage"), "Could not connect: " + error.message, "error");
+    } finally { $("loginButton").disabled = false; }
+  });
+  $("coachForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const full_name = $("coachName").value.trim();
+    const email = $("coachEmail").value.trim().toLowerCase();
+    const phone = $("coachPhone").value.trim();
+    const password = $("coachPassword").value;
+    if (!full_name || !email || !phone || password.length < 8) {
+      showMessage($("coachMessage"), "Complete all fields and use a password of at least 8 characters.", "error"); return;
+    }
+    const button = $("createCoachButton"); button.disabled = true; button.textContent = "Creating coach…";
+    try {
+      await apiRequest("/api/admin/coaches", { method: "POST", body: JSON.stringify({ full_name, email, phone, password }) });
+      $("coachForm").reset();
+      showMessage($("coachMessage"), "Coach account created successfully. Please share the login details privately with the coach.", "success");
+      await loadCoaches();
+    } catch (error) {
+      showMessage($("coachMessage"), "Could not create coach: " + error.message, "error");
+    } finally { button.disabled = false; button.textContent = "＋ Create coach account"; }
+  });
+  $("refreshButton").addEventListener("click", loadApplications);
+  $("studentDirectoryForm").addEventListener("submit", searchStudentDirectory);
+  $("studentSearch").addEventListener("input", renderApplicationList);
+  $("statusFilter").addEventListener("change", () => {
+    $("studentSearch").value = "";
+    document.querySelectorAll(".application-filter").forEach(button => button.classList.toggle("active", button.dataset.status === $("statusFilter").value));
+    loadApplications();
+  });
+  document.querySelectorAll(".application-filter").forEach(button => button.addEventListener("click", () => {
+    $("statusFilter").value = button.dataset.status;
+    $("studentSearch").value = "";
+    document.querySelectorAll(".application-filter").forEach(item => item.classList.toggle("active", item === button));
+    loadApplications();
+  }));
+  $("refreshCoachesButton").addEventListener("click", async () => { await loadCoaches(); await loadAssignments(); });
+  $("assignmentForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const coachId = $("assignmentCoach").value;
+    const studentId = $("assignmentStudent").value;
+    if (!coachId || !studentId) { showMessage($("assignmentMessage"), "Choose both an active coach and an approved student.", "error"); return; }
+    const student = cachedStudents.find(s => s.id === studentId);
+    const currentCoach = cachedCoaches.find(c => c.id === student?.coach_id);
+    const message = currentCoach ? "This will transfer " + student.full_name + " from " + currentCoach.full_name + " to the selected coach. Continue?" : "Assign this student to the selected coach?";
+    if (!confirm(message)) return;
+    $("assignStudentButton").disabled = true;
+    try {
+      const result = await apiRequest("/api/admin/assign-student", { method: "POST", body: JSON.stringify({ coachId, studentId }) });
+      showMessage($("assignmentMessage"), result.message || "Student assignment saved.", "success");
+      await loadAssignments();
+    } catch (error) { showMessage($("assignmentMessage"), "Could not assign student: " + error.message, "error"); }
+    finally { $("assignStudentButton").disabled = false; }
+  });
+  $("refreshAssignmentsButton").addEventListener("click", loadAssignments);
+  $("logoutButton").addEventListener("click", () => disconnect());
+ 
+
+  // Telegram management is embedded in this admin portal and reuses adminSecret.
+  let tgmFoundStudent = null;
+  let tgmGroupsLoaded = false;
+  function tgmShow(id, message, type = "") {
+    const el = $(id); el.textContent = message;
+    el.className = "status" + (type ? " " + type : "");
+    el.classList.remove("hidden");
+  }
+  async function tgmLoadGroups() {
+    const data = await apiRequest("/api/admin/telegram/groups");
+    const list = $("tgmGroupsList"), select = $("tgmOverrideChat");
+    list.replaceChildren();
+    select.replaceChildren(new Option("Choose a group…", ""));
+    (data.groups || []).forEach(group => {
+      const card = document.createElement("article"); card.className = "item";
+      addText(card, "h3", group.title || "Untitled Telegram group");
+      addText(card, "p", group.chat_id + " · " + group.scope + (group.department ? " · " + group.department : "") + (group.subject ? " · " + group.subject : ""));
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "btn btn-danger"; remove.textContent = "Remove configuration";
+      remove.addEventListener("click", async () => {
+        if (!confirm("Remove this Telegram group configuration? This does not delete the Telegram channel itself.")) return;
+        remove.disabled = true;
+        try { await apiRequest("/api/admin/telegram/groups/" + encodeURIComponent(group.id), {method:"DELETE"}); tgmShow("tgmGroupStatus","Telegram group configuration removed.","success"); await tgmLoadGroups(); }
+        catch (error) { tgmShow("tgmGroupStatus",error.message,"error"); remove.disabled = false; }
+      });
+      card.appendChild(remove); list.appendChild(card);
+      select.add(new Option((group.title || "Telegram group") + " (" + group.chat_id + ")", group.chat_id));
+    });
+    if (!(data.groups || []).length) {
+      const empty=document.createElement("div"); empty.className="empty"; empty.textContent="No Telegram groups configured yet."; list.appendChild(empty);
+    }
+    tgmGroupsLoaded = true;
+  }
+  async function tgmOpenView() {
+    if (!adminSecret) return;
+    try { await tgmLoadGroups(); }
+    catch (error) { tgmShow("tgmGroupStatus","Could not load Telegram groups: "+error.message,"error"); }
+  }
+  document.querySelectorAll('.admin-nav [data-admin-view="telegram"]').forEach(button => button.addEventListener("click", tgmOpenView));
+  $("tgmRefreshGroups").addEventListener("click", () => tgmLoadGroups().catch(e => tgmShow("tgmGroupStatus",e.message,"error")));
+  $("tgmScope").addEventListener("change", () => {
+    const general = $("tgmScope").value === "general";
+    $("tgmDepartment").disabled = general;
+    $("tgmSubject").disabled = $("tgmScope").value !== "subject";
+  });
+  $("tgmAddGroup").addEventListener("click", async () => {
+    const button=$("tgmAddGroup"); button.disabled=true;
+    try {
+      const plans=[];
+      await apiRequest("/api/admin/telegram/groups",{method:"POST",body:JSON.stringify({
+        title:$("tgmTitle").value.trim(),chatId:$("tgmChatId").value.trim(),scope:$("tgmScope").value,
+        department:$("tgmDepartment").value,subject:$("tgmSubject").value.trim(),
+        sortOrder:$("tgmSortOrder").value,allowedPlans:plans
+      })});
+      tgmShow("tgmGroupStatus","Telegram group saved successfully.","success");
+      $("tgmTitle").value=""; $("tgmChatId").value=""; $("tgmSubject").value="";
+      await tgmLoadGroups();
+    } catch(error) { tgmShow("tgmGroupStatus","Could not save Telegram group: "+error.message,"error"); }
+    finally { button.disabled=false; }
+  });
+
+  function parseBulkTelegramGroupLine(line, lineNumber) {
+    const parts = line.split("|").map(x => x.trim());
+    if (parts.length !== 6) throw new Error("Line " + lineNumber + ": expected 6 fields separated by |.");
+    const [scopeRaw, department, subject, title, chatId, orderRaw] = parts;
+    const scope = scopeRaw.toLowerCase();
+    if (!["general","department","subject"].includes(scope)) throw new Error("Line " + lineNumber + ": scope must be general, department or subject.");
+    if (scope !== "general" && !["Science","Arts","Commercial"].includes(department)) throw new Error("Line " + lineNumber + ": department must be Science, Arts or Commercial.");
+    if (scope === "subject" && !subject) throw new Error("Line " + lineNumber + ": subject is required.");
+    if (!title) throw new Error("Line " + lineNumber + ": title is required.");
+    if (!/^-?\d{5,25}$/.test(chatId)) throw new Error("Line " + lineNumber + ": enter the numeric Telegram chat ID, not an invite URL.");
+    const sortOrder = orderRaw ? Number(orderRaw) : 100;
+    if (!Number.isFinite(sortOrder)) throw new Error("Line " + lineNumber + ": display order must be numeric.");
+    return {title, chatId, scope, department:scope==="general"?"":department, subject:scope==="subject"?subject:"", sortOrder, allowedPlans:[]};
+  }
+  $("tgmPublishBulkGroups").addEventListener("click", async () => {
+    const button=$("tgmPublishBulkGroups");
+    const lines=$("tgmBulkGroups").value.split(/\r?\n/).map((line,i)=>({line:line.trim(),number:i+1})).filter(x=>x.line && !x.line.startsWith("#"));
+    if (!lines.length) { tgmShow("tgmBulkGroupStatus","Paste at least one Telegram group entry first.","error"); return; }
+    if (!confirm("Register "+lines.length+" Telegram group(s)? Make sure the JTA bot is an administrator in every group.")) return;
+    button.disabled=true; let success=0; const failures=[];
+    try {
+      for (const entry of lines) {
+        try {
+          const payload=parseBulkTelegramGroupLine(entry.line,entry.number);
+          await apiRequest("/api/admin/telegram/groups",{method:"POST",body:JSON.stringify(payload)});
+          success++;
+        } catch(error) { failures.push(error.message); }
+      }
+      tgmShow("tgmBulkGroupStatus",success+" of "+lines.length+" Telegram group(s) registered."+(failures.length?"\nNot registered:\n"+failures.join("\n"):""),failures.length?"error":"success");
+      if (success) await tgmLoadGroups();
+    } catch(error) { tgmShow("tgmBulkGroupStatus",error.message,"error"); }
+    finally { button.disabled=false; }
+  });
+  $("tgmClearBulkGroups").addEventListener("click",()=>{$("tgmBulkGroups").value="";$("tgmBulkGroupStatus").classList.add("hidden");});
+  $("tgmLookup").addEventListener("click", async () => {
+    const code=$("tgmStudentCode").value.trim();
+    if(!code){tgmShow("tgmStudentResult","Enter a JTA registration code.","error");return;}
+    const button=$("tgmLookup");button.disabled=true;tgmFoundStudent=null;$("tgmOverrideActions").classList.add("hidden");
+    try {
+      const data=await apiRequest("/api/admin/telegram/student?code="+encodeURIComponent(code));
+      tgmFoundStudent=data.student;
+      const s=tgmFoundStudent;
+      tgmShow("tgmStudentResult",(s.full_name||"Student")+" ("+(s.student_code||code)+") · "+(s.department||"No department")+" · "+(s.plan||"No plan")+" · expires "+(s.access_expiry_date||"—")+" · Telegram "+(s.telegram_username?"@"+s.telegram_username:(s.telegram_user_id?"linked":"not linked")),"success");
+      $("tgmOverrideActions").classList.remove("hidden");
+      if(!tgmGroupsLoaded) await tgmLoadGroups();
+    } catch(error) { tgmShow("tgmStudentResult",error.message,"error"); }
+    finally { button.disabled=false; }
+  });
+  async function tgmSetAccess(action) {
+    if(!tgmFoundStudent) { tgmShow("tgmStudentResult","Find a student first.","error"); return; }
+    const chatId=$("tgmOverrideChat").value;
+    if(!chatId) { tgmShow("tgmStudentResult","Choose a Telegram group.","error"); return; }
+    try {
+      await apiRequest("/api/admin/telegram/access",{method:"POST",body:JSON.stringify({studentCode:tgmFoundStudent.student_code,chatId,action})});
+      tgmShow("tgmStudentResult","Individual Telegram access updated: "+action+".","success");
+    } catch(error) { tgmShow("tgmStudentResult","Could not update access: "+error.message,"error"); }
+  }
+  $("tgmGrant").addEventListener("click",()=>tgmSetAccess("grant"));
+  $("tgmRevoke").addEventListener("click",()=>tgmSetAccess("deny"));
+  $("tgmReset").addEventListener("click",()=>tgmSetAccess("reset"));
+
+  setAdminView("home");
+  // Reuse the same-tab session shared with the exam-management pages.
+  const savedAdminSecret = readAdminSession();
+  if (savedAdminSecret) {
+    $("adminKey").value = savedAdminSecret;
+    $("loginForm").requestSubmit();
+  }
+})();
+</script>
+</body>
+</html>
+  
