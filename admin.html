@@ -104,7 +104,16 @@
         <div id="departmentDashboardMessage" class="status hidden" role="status" aria-live="polite"></div>
       </section>
       </div>
-      <div class="admin-view" id="view-applications"><div class="section-grid">
+      <div class="admin-view" id="view-applications">
+        <section class="card" id="officialClassStartCard" style="margin-bottom:16px">
+          <div class="card-head"><div><h2>Official class commencement date</h2><p class="subtext">This date controls when the paid subscription clock begins. Students still receive approved portal, paid-material and department Telegram access immediately.</p></div><span class="pill">Subscription settings</span></div>
+          <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap">
+            <label style="display:block;min-width:220px;flex:1;font-size:12px;font-weight:700">Official class start date<input id="officialClassStartDate" type="date" style="display:block;width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;margin-top:6px"></label>
+            <button class="btn btn-primary" id="saveOfficialClassStartDate" type="button" style="min-width:150px">Save class date</button>
+          </div>
+          <div id="officialClassStartMessage" class="status" role="status" aria-live="polite"></div>
+        </section>
+        <div class="section-grid">
         <section class="card" id="studentApplications">
           <div class="card-head"><div><h2>Student applications</h2><p class="subtext">Review applications and approve eligible students.</p></div><span class="pill">Students</span></div>
           <div class="application-filters" role="group" aria-label="Choose student application list">
@@ -120,7 +129,7 @@
           </div>
           <div id="listMessage" class="status" role="status" aria-live="polite">Connect to load applications.</div>
           <div id="applications" class="list"></div>
-        </section></div></div>
+        </section></div></div></div>
       <div class="admin-view" id="view-student-directory"><section class="card" id="studentDirectoryCard">
         <div class="card-head"><div><h2>Student Records</h2><p class="subtext">Search the complete registration record, including contact numbers and the uploaded profile photograph.</p></div><span class="pill">Private admin records</span></div>
         <form id="studentDirectoryForm" class="toolbar" autocomplete="off">
@@ -444,6 +453,24 @@
     if (!response.ok) throw new Error(result.error || "Request failed (" + response.status + ").");
     return result;
   }
+  async function loadOfficialClassStartDate() {
+    try {
+      const data = await apiRequest("/api/admin/settings/class-start-date");
+      $("officialClassStartDate").value = data.classStartDate || "";
+    } catch (error) { showMessage($("officialClassStartMessage"), "Could not load class date: " + error.message, "error"); }
+  }
+  $("saveOfficialClassStartDate").addEventListener("click", async () => {
+    const button = $("saveOfficialClassStartDate");
+    const classStartDate = $("officialClassStartDate").value;
+    if (!classStartDate) { showMessage($("officialClassStartMessage"), "Choose the official class commencement date.", "error"); return; }
+    button.disabled = true;
+    try {
+      const result = await apiRequest("/api/admin/settings/class-start-date", { method: "PUT", body: JSON.stringify({ classStartDate }) });
+      showMessage($("officialClassStartMessage"), result.message || "Class date saved.", "success");
+    } catch (error) { showMessage($("officialClassStartMessage"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+
   function addText(parent, tag, value, className = "") {
     const element = document.createElement(tag);
     element.textContent = value == null ? "" : String(value);
@@ -458,7 +485,7 @@
     const summary = document.createElement("summary");
     const primary = document.createElement("span"); primary.className = "student-primary";
     addText(primary, "strong", application.full_name || "Unnamed student");
-    addText(primary, "small", (application.student_code || "No JTA code") + " · " + (application.department || "Department not set"));
+    addText(primary, "small", ((application.student_code && !String(application.student_code).startsWith("REJECTED-")) ? application.student_code : "Registration code released") + " · " + (application.department || "Department not set"));
     const statusPill = document.createElement("span"); statusPill.className = "student-status";
     statusPill.textContent = String(application.status || $("statusFilter").value).toUpperCase();
     summary.append(primary, statusPill); card.appendChild(summary);
@@ -476,9 +503,9 @@
       const plan=field("Assign subscription plan","select"); plan.el.required=true; plan.el.add(new Option("Choose plan…","")); JTA_PLAN_OPTIONS.forEach(x=>plan.el.add(new Option(x,x)));
       const amount=field("Amount paid (₦)","number",0); amount.el.min="0"; amount.el.step="0.01"; amount.el.value="0";
       const paydate=field("Payment date","date"); paydate.el.value=new Date().toISOString().slice(0,10);
-      const start=field("Access start date","date"); start.el.value=new Date().toISOString().slice(0,10);
-      const startNote=document.createElement("p"); startNote.className="note"; startNote.textContent="Portal access is enabled immediately after approval. The paid subscription period begins on this selected date; expiry is calculated from it."; start.wrap.appendChild(startNote);
-      body.append(plan.wrap,amount.wrap,paydate.wrap,start.wrap);
+      const start=field("Official class start date","date"); start.el.value=$("officialClassStartDate")?.value || new Date().toISOString().slice(0,10);
+      const startNote=document.createElement("p"); startNote.className="note"; startNote.textContent="Portal, paid materials and eligible department Telegram groups activate immediately after approval. Subscription duration starts on the later of the official class commencement date saved above and the payment date."; start.wrap.appendChild(startNote);
+      body.append(plan.wrap,amount.wrap,paydate.wrap,startNote);
       const approve=document.createElement("button"); approve.type="button"; approve.className="btn btn-success"; approve.textContent="Approve with selected plan";
       const reject=document.createElement("button"); reject.type="button"; reject.className="btn btn-danger"; reject.textContent="Reject";
       approve.addEventListener("click",()=>reviewApplication(application.id,"approved",approve,reject,{plan:plan.el.value,amountPaid:amount.el.value,paymentDate:paydate.el.value,startDate:start.el.value}));
@@ -487,9 +514,9 @@
       const plan=field("Renew / change plan","select"); JTA_PLAN_OPTIONS.forEach(x=>plan.el.add(new Option(x,x))); plan.el.value=application.subscription_plan||"Standard";
       const amount=field("Amount paid (₦)","number"); amount.el.min="0"; amount.el.step="0.01"; amount.el.value="0";
       const paydate=field("Payment date","date"); paydate.el.value=new Date().toISOString().slice(0,10);
-      const start=field("New access start date","date"); start.el.value=new Date().toISOString().slice(0,10);
-      const renewalNote=document.createElement("p"); renewalNote.className="note"; renewalNote.textContent="Portal access remains available immediately after saving. The new paid subscription period begins on this selected date; expiry is calculated from it."; start.wrap.appendChild(renewalNote);
-      body.append(plan.wrap,amount.wrap,paydate.wrap,start.wrap);
+      const start=field("Official class start date","date"); start.el.value=$("officialClassStartDate")?.value || new Date().toISOString().slice(0,10);
+      const renewalNote=document.createElement("p"); renewalNote.className="note"; renewalNote.textContent="Portal, paid materials and eligible department Telegram groups remain available immediately. The new subscription duration starts on the later of the official class commencement date saved above and the payment date."; start.wrap.appendChild(renewalNote);
+      body.append(plan.wrap,amount.wrap,paydate.wrap,renewalNote);
       const renew=document.createElement("button"); renew.type="button"; renew.className="btn btn-primary"; renew.textContent="Save renewal / plan change";
       renew.addEventListener("click",async()=>{renew.disabled=true;try{await apiRequest("/api/admin/subscription",{method:"POST",body:JSON.stringify({studentCode:application.student_code,plan:plan.el.value,amountPaid:amount.el.value,paymentDate:paydate.el.value,startDate:start.el.value})});showMessage($("listMessage"),"Subscription updated successfully.","success");await loadApplications();}catch(e){alert(e.message);renew.disabled=false;}}); actions.append(renew);
     }
@@ -852,7 +879,7 @@
       await apiRequest("/api/admin/applications?status=pending");
       saveAdminSession(adminSecret);
       $("loginPanel").classList.add("hidden"); $("dashboard").classList.remove("hidden"); $("statusFilter").value = "pending";
-      await Promise.all([loadApplications(), loadCoaches(), refreshSummary()]);
+      await Promise.all([loadApplications(), loadCoaches(), refreshSummary(), loadOfficialClassStartDate()]);
       await loadAssignments();
     } catch (error) {
       clearAdminSession();
