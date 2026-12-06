@@ -258,13 +258,13 @@
 
       <div class="admin-view" id="view-score-booster">
         <section class="card">
-          <div class="card-head"><div><h2>JTA JAMB SCORE BOOSTER</h2><p class="subtext">Upload and publish the syllabus one week at a time. Each weekly file can contain topics for all three departments.</p></div><span class="pill">Weekly uploads</span></div>
+          <div class="card-head"><div><h2>JTA JAMB SCORE BOOSTER</h2><p class="subtext">Upload and publish the syllabus one week at a time. Each syllabus topic can contain independently tested subtopics, with questions assigned to each subtopic.</p></div><span class="pill">Weekly uploads</span></div>
           <p class="note">Science combines the Engineering and Medicals syllabuses: Mathematics comes from Engineering and Biology from Medicals. Arts and Commercial remain separate.</p>
           <div class="field-grid">
             <div class="field"><label for="boosterUploadWeek">Week to upload</label><select id="boosterUploadWeek"><option value="">Choose week</option><option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Week 4</option><option value="5">Week 5</option><option value="6">Week 6</option><option value="7">Week 7</option><option value="8">Week 8</option><option value="9">Week 9</option><option value="10">Week 10</option><option value="11">Week 11</option><option value="12">Week 12</option></select></div>
             <div class="field"><label for="boosterUploadFile">Choose weekly JSON file</label><input id="boosterUploadFile" type="file" accept=".json,application/json"></div>
           </div>
-          <div class="field"><label for="boosterImportJson">Weekly JSON preview / edit</label><textarea id="boosterImportJson" rows="9" style="width:100%;font:12px ui-monospace,monospace" placeholder='Choose a Week 1–12 JSON file. The file must contain a "topics" array.'></textarea></div>
+          <div class="field"><label for="boosterImportJson">Weekly JSON preview / edit</label><textarea id="boosterImportJson" rows="9" style="width:100%;font:12px ui-monospace,monospace" placeholder='Choose a Week 1–12 JSON file. The file must contain a topics array. Each syllabus topic must contain subtopics, and each subtopic must contain its own questions.'></textarea></div>
           <div class="field-grid">
             <div class="field"><label><input id="boosterReplaceExisting" type="checkbox" style="width:auto;min-height:0;margin-right:8px">Replace existing questions for matching topics</label><p class="note">Leave unticked to preserve previously uploaded questions. Replacement is blocked if students have attempted that topic.</p></div>
             <div class="field"><label><input id="boosterPublishWeek" type="checkbox" checked style="width:auto;min-height:0;margin-right:8px">Publish this week's topics after import</label><p class="note">Untick to save topics as drafts (not visible to students).</p></div>
