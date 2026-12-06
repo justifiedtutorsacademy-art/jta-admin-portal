@@ -273,7 +273,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-soft" id="boosterValidateButton" type="button">Validate & preview</button><button class="btn btn-primary" id="boosterImportButton" type="button" disabled>Import selected week</button><button class="btn btn-soft" id="boosterClearUpload" type="button">Clear</button></div>
           <div id="boosterAdminStatus" class="status" role="status" aria-live="polite">No changes have been made yet.</div>
         </section>
-        <section class="card"><div class="card-head"><div><h2>Published Score Booster Topics</h2><p class="subtext">Check what has already been uploaded by department, week and subject.</p></div><button class="btn btn-soft" id="boosterReloadTopics" type="button">Refresh</button></div><div id="boosterAdminTopics" class="list"></div></section>
+        <section class="card"><div class="card-head"><div><h2>Uploaded Score Booster Content</h2><p class="subtext">Publish, delist or permanently delete each imported subtopic. Deleting also removes its questions, attempts, scores and progress.</p></div><button class="btn btn-soft" id="boosterReloadTopics" type="button">Refresh</button></div><div id="boosterAdminTopics" class="list"></div></section>
         <section class="card"><div class="card-head"><div><h2>Student Progress & Test Performance</h2></div><button class="btn btn-soft" id="boosterReloadProgress" type="button">Refresh progress</button></div><div id="boosterAdminProgress" class="list"></div></section>
       </div>
       <div class="admin-view" id="view-notifications">
@@ -449,25 +449,41 @@
 
   function setAdminView(name){document.querySelectorAll('.admin-view').forEach(v=>v.classList.toggle('active',v.id===(name==='home'?'adminHome':'view-'+name)));document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.classList.toggle('active',b.dataset.adminView===name));$('studentApplications').classList.toggle('active',name==='applications');$('studentDirectoryCard').classList.toggle('active',name==='student-directory');$('coachManagement').classList.toggle('active',name==='coaches');$('adminSidebar').classList.remove('open');$('adminDrawerShade').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
   document.querySelectorAll('.admin-nav [data-admin-view]').forEach(b=>b.addEventListener('click',()=>{setAdminView(b.dataset.adminView);if(b.dataset.adminView==='paid-class-link')loadPaidClassRedirect();if(b.dataset.adminView==='notifications')loadJtaAdminNotifications();if(b.dataset.adminView==='score-booster'){loadBoosterAdminTopics().catch(e=>showMessage($('boosterAdminStatus'),e.message,'error'));loadBoosterAdminProgress().catch(e=>showMessage($('boosterAdminStatus'),e.message,'error'));}}));
-  async function loadBoosterAdminTopics(){const d=await apiRequest('/api/score-booster/admin/topics');const host=$('boosterAdminTopics');host.replaceChildren();(d.topics||[]).forEach(t=>{const el=document.createElement('article');el.className='item';addText(el,'strong',t.department+' · Week '+t.week_number+' · '+t.subject);addText(el,'p',t.title+' · '+t.question_count+' question(s) · '+t.attempt_count+' attempt(s)');host.append(el);});if(!d.topics?.length)addText(host,'p','No topics imported yet.');}
+  async function loadBoosterAdminTopics(){const d=await apiRequest('/api/score-booster/admin/topics');const host=$('boosterAdminTopics');host.replaceChildren();(d.topics||[]).forEach(t=>{const el=document.createElement('article');el.className='item';addText(el,'strong',t.department+' · Week '+t.week_number+' · '+t.subject);addText(el,'p',t.title+' · '+t.question_count+' question(s) · '+t.attempt_count+' attempt(s)');addText(el,'p',Number(t.is_active)?'Status: Published to students':'Status: Delisted');const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';const toggle=document.createElement('button');toggle.type='button';toggle.className='btn btn-soft';toggle.textContent=Number(t.is_active)?'Delist':'Publish';toggle.addEventListener('click',async()=>{try{await apiRequest('/api/score-booster/admin/topics/'+encodeURIComponent(t.id)+'/'+(Number(t.is_active)?'delist':'publish'),{method:'POST'});await loadBoosterAdminTopics();showMessage($('boosterAdminStatus'),Number(t.is_active)?'Subtopic delisted from students.':'Subtopic published to students.','success');}catch(e){showMessage($('boosterAdminStatus'),e.message,'error');}});const del=document.createElement('button');del.type='button';del.className='btn btn-danger';del.textContent='Delete permanently';del.addEventListener('click',async()=>{if(!confirm('Permanently delete this subtopic, its questions, student attempts, scores and progress? This cannot be undone.'))return;try{await apiRequest('/api/score-booster/admin/topics/'+encodeURIComponent(t.id),{method:'DELETE'});await loadBoosterAdminTopics();showMessage($('boosterAdminStatus'),'Subtopic and its stored data permanently deleted.','success');}catch(e){showMessage($('boosterAdminStatus'),e.message,'error');}});actions.append(toggle,del);el.append(actions);host.append(el);});if(!d.topics?.length)addText(host,'p','No topics imported yet.');}
   async function loadBoosterAdminProgress(){const d=await apiRequest('/api/score-booster/admin/progress');const host=$('boosterAdminProgress');host.replaceChildren();(d.progress||[]).forEach(r=>{const el=document.createElement('article');el.className='item';addText(el,'strong',(r.full_name||'Student')+' · '+r.student_code);addText(el,'p',r.department+' · '+r.subject+' · Week '+r.week_number+' · '+r.title);addText(el,'p',(r.score==null?'No test submitted':('Score '+r.score+'/'+r.total))+' · '+(r.completed_at?'DONE confirmed':r.submitted_at?'Corrections pending':'In progress'));host.append(el);});if(!d.progress?.length)addText(host,'p','No student progress records yet.');}
   let boosterValidatedPayload=null;
   function boosterValidateWeeklyPayload(){
     const week=Number($('boosterUploadWeek').value);if(!Number.isInteger(week)||week<1||week>12)throw new Error('Choose the week number before validating.');
     let payload;try{payload=JSON.parse($('boosterImportJson').value);}catch(e){throw new Error('The JSON file is not valid JSON: '+e.message);}
     if(!payload||!Array.isArray(payload.topics)||!payload.topics.length)throw new Error('The file must contain a non-empty topics array.');
-    const departments=['Science','Arts','Commercial'];let questionCount=0;const seen=new Set();
-    payload.topics.forEach((t,i)=>{
-      if(Number(t.week)!==week)throw new Error('Topic '+(i+1)+' has week '+t.week+' but you selected Week '+week+'.');
-      if(!departments.includes(String(t.department||'')))throw new Error('Topic '+(i+1)+' has an invalid department. Use Science, Arts or Commercial.');
-      if(!String(t.subject||'').trim()||!String(t.title||'').trim())throw new Error('Topic '+(i+1)+' is missing its subject or title.');
-      const key=[t.department,t.subject,week,t.title].join('|').toLowerCase();if(seen.has(key))throw new Error('Duplicate topic found in this file: '+t.title);seen.add(key);
-      if(!Array.isArray(t.questions)||!t.questions.length)throw new Error('Topic "'+t.title+'" has no questions. Add real MCQs before importing.');
-      t.questions.forEach((q,j)=>{const opts=Array.isArray(q.options)?q.options:[];if(!String(q.question||'').trim()||opts.length!==4||opts.some(x=>!String(x||'').trim())||new Set(opts.map(x=>String(x).trim())).size!==4)throw new Error('Question '+(j+1)+' in "'+t.title+'" must have a question and four unique, non-empty options.');if(!Number.isInteger(Number(q.answer))||Number(q.answer)<0||Number(q.answer)>3)throw new Error('Question '+(j+1)+' in "'+t.title+'" must have answer index 0, 1, 2 or 3.');if(!String(q.explanation||'').trim())throw new Error('Question '+(j+1)+' in "'+t.title+'" needs an explanation for corrections.');questionCount++;});
-      t.active=$('boosterPublishWeek').checked;
+    const departments=['Science','Arts','Commercial'];let questionCount=0,topicCount=0;const seen=new Set();
+    const scopedDepartments=Array.isArray(payload.department_scope)?payload.department_scope:[];
+    payload.topics.forEach((parent,i)=>{
+      const parentWeek=parent.week==null||parent.week===''?week:Number(parent.week);
+      if(parentWeek!==week)throw new Error('Topic '+(i+1)+' has week '+parent.week+' but you selected Week '+week+'.');
+      const subject=String(parent.subject||payload.subject||'').trim();
+      const parentTitle=String(parent.title||parent.topic_title||'').trim();
+      if(!subject||!parentTitle)throw new Error('Topic '+(i+1)+' is missing its subject or title.');
+      const targetDepartments=parent.department?[parent.department]:scopedDepartments;
+      if(!targetDepartments.length||targetDepartments.some(d=>!departments.includes(String(d))))throw new Error('Topic '+(i+1)+' must target Science, Arts or Commercial through department_scope or department.');
+      const units=Array.isArray(parent.subtopics)&&parent.subtopics.length?parent.subtopics:[parent];
+      units.forEach((unit,j)=>{
+        const title=String(unit.subtopic_title||unit.title||unit.name||parentTitle).trim();
+        const assessment=unit.assessment||{};const questions=Array.isArray(unit.questions)?unit.questions:(Array.isArray(assessment.questions)?assessment.questions:(units.length===1&&Array.isArray(parent.questions)?parent.questions:[]));
+        if(!title)throw new Error('A subtopic title is missing under '+parentTitle+'.');
+        targetDepartments.forEach(dept=>{const key=[dept,subject,week,title].join('|').toLowerCase();if(seen.has(key))throw new Error('Duplicate subtopic found: '+title+' ('+dept+').');seen.add(key);});
+        if(!Array.isArray(questions)||!questions.length)throw new Error('Subtopic "'+title+'" has no questions. Add real MCQs before importing.');
+        questions.forEach((q,k)=>{
+          const raw=q.options;const opts=Array.isArray(raw)?raw:(raw&&typeof raw==='object'?['A','B','C','D'].map(letter=>raw[letter]):[]);
+          const answer=q.answer??q.correct_answer;const validAnswer=(typeof answer==='string'&&/^[A-D]$/i.test(answer.trim()))||Number.isInteger(Number(answer))&&Number(answer)>=0&&Number(answer)<=3;
+          if(!String(q.question||'').trim()||opts.length!==4||opts.some(x=>!String(x??'').trim())||new Set(opts.map(x=>String(x).trim())).size!==4)throw new Error('Question '+(k+1)+' in "'+title+'" must have a question and four unique, non-empty options.');
+          if(!validAnswer)throw new Error('Question '+(k+1)+' in "'+title+'" must have answer A–D or index 0–3.');
+          if(!String(q.explanation||'').trim())throw new Error('Question '+(k+1)+' in "'+title+'" needs an explanation for corrections.');questionCount++;
+        });topicCount++;
+      });
     });
     boosterValidatedPayload=payload;$('boosterImportButton').disabled=false;
-    showMessage($('boosterUploadPreview'),'VALID: Week '+week+' · '+payload.topics.length+' topics · '+questionCount+' MCQs · '+[...new Set(payload.topics.map(t=>t.department))].join(', ')+'. '+( $('boosterReplaceExisting').checked?'Existing topic questions will be replaced where safe.':'Existing questions will be preserved; new topics/questions will be added.'),'success');
+    showMessage($('boosterUploadPreview'),'VALID: Week '+week+' · '+topicCount+' independently tested subtopics · '+questionCount+' MCQs · '+[...new Set(scopedDepartments)].join(', ')+'. '+($('boosterReplaceExisting').checked?'Existing topic questions will be replaced where safe.':'Existing questions will be preserved; new topics/questions will be added.'),'success');
     return payload;
   }
   $('boosterUploadFile').addEventListener('change',async e=>{const f=e.target.files?.[0];boosterValidatedPayload=null;$('boosterImportButton').disabled=true;if(!f)return;try{if(f.size>5*1024*1024)throw new Error('Weekly JSON file must be 5 MB or smaller.');$('boosterImportJson').value=await f.text();boosterValidateWeeklyPayload();}catch(err){showMessage($('boosterUploadPreview'),err.message,'error');}});
