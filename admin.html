@@ -131,6 +131,29 @@
           <div id="listMessage" class="status" role="status" aria-live="polite">Connect to load applications.</div>
           <div id="applications" class="list"></div>
         </section></div></div>
+      <div class="admin-view" id="view-secretaries">
+        <section class="card" id="secretaryManagement">
+          <div class="card-head">
+            <div><h2>Secretary Management</h2><p class="subtext">Register secretary accounts, including your own, and withdraw or restore access whenever necessary.</p></div>
+            <span class="pill">Restricted team access</span>
+          </div>
+          <form id="secretaryCreateForm" autocomplete="off">
+            <div class="field-grid">
+              <div class="field full"><label for="secretaryFullName">Secretary full name</label><input id="secretaryFullName" name="fullName" maxlength="120" autocomplete="name" required placeholder="Enter full name"></div>
+              <div class="field"><label for="secretaryUsername">Username</label><input id="secretaryUsername" name="username" maxlength="60" autocomplete="username" required placeholder="Choose a unique username"></div>
+              <div class="field"><label for="secretaryPassword">Password</label><input id="secretaryPassword" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></div>
+              <div class="field full"><label for="secretaryPasswordConfirm">Confirm password</label><input id="secretaryPasswordConfirm" type="password" minlength="8" autocomplete="new-password" required placeholder="Re-enter password"></div>
+            </div>
+            <button class="btn btn-primary btn-block" id="createSecretaryButton" type="submit">＋ Register secretary</button>
+          </form>
+          <div id="secretaryManagementMessage" class="status" role="status" aria-live="polite">Register your own account here first, then add other secretaries.</div>
+          <div class="card-head" style="margin-top:25px;margin-bottom:10px">
+            <div><h2 style="font-size:16px">Registered secretaries</h2><p class="subtext">Withdraw access to immediately block a secretary's active sessions.</p></div>
+            <button class="btn btn-soft" id="refreshSecretaries" type="button">↻ Refresh</button>
+          </div>
+          <div id="secretaryList" class="list"><div class="empty">Connect to load secretary accounts.</div></div>
+        </section>
+      </div>
       <div class="admin-view" id="view-student-directory"><section class="card" id="studentDirectoryCard">
         <div class="card-head"><div><h2>Student Records</h2><p class="subtext">Search the complete registration record, including contact numbers and the uploaded profile photograph.</p></div><span class="pill">Private admin records</span></div>
         <form id="studentDirectoryForm" class="toolbar" autocomplete="off">
